@@ -1,0 +1,2164 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Turnario in Excel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mensa">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#C8102E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACOklEQVR42u3dMU7DMBSAYRehzs2ULUcoI1fokTlCGblCt07ZmVgrGoFjOVX9/P0raZCSTw56xOrufDgmaakXl0BwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+AQHIJDcAgOwSHBITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAgOwSE4BIf67fWRv+x9/qp1qs/hzTmtHPJYERyCQ3AIDsEhwSE4BIfgEByCQ3AIDsEhOCQ4BIfgEBx6WLvz4egqyMohOJRsanrucw7jNF8vNjXFbxinguPXfspjpVUZ+Xf69sjTfoajizUjx8f9Me36gGPdnf7bx+JPP74HOAI2Xy+ZAoZxCiYDjnIfOY+bxc/CEd/Hv3+oti4Djjo+7g8OIAOOdT5ybnkMFnDUXELiyYCjpo9gMuBIFUfprQ/L4dj2nyzBfMCxgkXZ+ByOTheMnBEZHP3KWDUCgSO+jF8zj6g+4CiRkT8i8z5H6mekUTAE8z5HFz7Kxufe54jvI38Aentk0+9z2NS0Vaf93LQMK8eGtS4DDiWbmpJvarJyCA7BITgEh+AQHIJDcEhwCA7BITgEh+AQHIJDcAgOCQ7BoWRTk6wcgkPJpqZkU5NNTfJYERyCQ3C4BIJDcAgOwSE4BIfgEByCQ3BIcAgOwSE4BIfgULKpSVYOwSE4JDgEh+AQHIJDcAgOwSE4BIfgcAkEh+AQHIJDcAgOwSE4BIfgkOAQHIJDcAgOwSE4BIfgEBwSHIJDcAgOwSE49Nz9AGehrh+OQ31SAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACOklEQVR42u3dMU7DMBSAYRehzs2ULUcoI1fokTlCGblCt07ZmVgrGoFjOVX9/P0raZCSTw56xOrufDgmaakXl0BwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+AQHIJDcAgOwSHBITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAgOwSE4BIf67fWRv+x9/qp1qs/hzTmtHPJYERyCQ3AIDsEhwSE4BIfgEByCQ3AIDsEhOCQ4BIfgEBx6WLvz4egqyMohOJRsanrucw7jNF8vNjXFbxinguPXfspjpVUZ+Xf69sjTfoajizUjx8f9Me36gGPdnf7bx+JPP74HOAI2Xy+ZAoZxCiYDjnIfOY+bxc/CEd/Hv3+oti4Djjo+7g8OIAOOdT5ybnkMFnDUXELiyYCjpo9gMuBIFUfprQ/L4dj2nyzBfMCxgkXZ+ByOTheMnBEZHP3KWDUCgSO+jF8zj6g+4CiRkT8i8z5H6mekUTAE8z5HFz7Kxufe54jvI38Aentk0+9z2NS0Vaf93LQMK8eGtS4DDiWbmpJvarJyCA7BITgEh+AQHIJDcEhwCA7BITgEh+AQHIJDcAgOCQ7BoWRTk6wcgkPJpqZkU5NNTfJYERyCQ3C4BIJDcAgOwSE4BIfgEByCQ3BIcAgOwSE4BIfgULKpSVYOwSE4JDgEh+AQHIJDcAgOwSE4BIfgcAkEh+AQHIJDcAgOwSE4BIfgkOAQHIJDcAgOwSE4BIfgEBwSHIJDcAgOwSE49Nz9AGehrh+OQ31SAAAAAElFTkSuQmCC">
+<style>
+/* Layout: phone-first, one screen and one big action at a time. Photo -> automatic reading -> check -> Excel. */
+:root {
+  --bg: #EEF1F4; --surface: #FFFFFF; --sunken: #E2E6EB; --ink: #10161D; --muted: #4C5764; --line: #C7CED7;
+  --accent: #C8102E; --accent-ink: #FFFFFF; --accent-soft: rgba(200, 16, 46, 0.17);
+  --ok: #17733A; --ok-soft: rgba(23, 115, 58, 0.13); --amber: #9A5800; --amber-soft: rgba(214, 140, 20, 0.2);
+  --shade: rgba(12, 18, 26, 0.55);
+  --f-ui: "Atkinson Hyperlegible", "Verdana", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1116; --surface: #171C23; --sunken: #232A33; --ink: #EEF2F6; --muted: #A5B0BC; --line: #333C47;
+  --accent: #F24A5F; --accent-ink: #19060A; --accent-soft: rgba(242, 74, 95, 0.24);
+  --ok: #4CC37A; --ok-soft: rgba(76, 195, 122, 0.15); --amber: #F0A640; --amber-soft: rgba(240, 166, 64, 0.2);
+  --shade: rgba(0, 0, 0, 0.6); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0D1116; --surface: #171C23; --sunken: #232A33; --ink: #EEF2F6; --muted: #A5B0BC; --line: #333C47;
+  --accent: #F24A5F; --accent-ink: #19060A; --accent-soft: rgba(242, 74, 95, 0.24);
+  --ok: #4CC37A; --ok-soft: rgba(76, 195, 122, 0.15); --amber: #F0A640; --amber-soft: rgba(240, 166, 64, 0.2);
+  --shade: rgba(0, 0, 0, 0.6); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 19px; line-height: 1.45; -webkit-text-size-adjust: 100%; }
+.app { max-width: 620px; margin: 0 auto; padding-block: 14px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.brand { font-weight: 700; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.brand i { width: 10px; height: 10px; border-radius: 2px; background: var(--accent); display: inline-block; }
+.gear { border: 0; background: none; color: var(--muted); width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; border-radius: 10px; }
+.gear svg { width: 26px; height: 26px; }
+
+.screen { display: flex; flex-direction: column; gap: 16px; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0; font-weight: 700; text-wrap: balance; }
+.lead { margin: 0; font-size: 18px; color: var(--muted); }
+.lead b { color: var(--ink); }
+
+.month { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 10px; display: grid; grid-template-columns: 60px minmax(0, 1fr) 60px; align-items: center; gap: 6px; }
+.month .lab { font-size: 15px; color: var(--muted); text-align: center; }
+.month .val { font-size: 27px; font-weight: 700; text-align: center; line-height: 1.1; }
+.arrow { width: 60px; height: 60px; border-radius: 12px; border: 0; background: var(--sunken); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.arrow svg { width: 28px; height: 28px; }
+
+.big { position: relative; overflow: hidden; width: 100%; min-height: 74px; border-radius: 16px; border: 2px solid transparent; font: 700 22px/1.2 var(--f-ui); display: flex; align-items: center; justify-content: center; gap: 14px; cursor: pointer; padding: 14px 18px; text-align: center; }
+.big svg { width: 30px; height: 30px; flex: none; }
+.big.primary { background: var(--accent); color: var(--accent-ink); }
+.big.ok { background: var(--ok); color: #FFFFFF; }
+.big.second { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.big:disabled { opacity: 0.5; cursor: default; }
+.big input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 200px; }
+.big:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+button:focus-visible, select:focus-visible, input:focus-visible, canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.link { font: 700 17px var(--f-ui); color: var(--muted); background: none; border: 0; padding: 10px 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; align-self: center; }
+.tip { background: var(--surface); border-radius: 14px; padding: 14px 16px; font-size: 17px; color: var(--muted); display: flex; gap: 12px; align-items: flex-start; }
+.tip svg { width: 26px; height: 26px; flex: none; color: var(--ok); margin-top: 1px; }
+.tip.err { color: var(--ink); background: var(--accent-soft); }
+.tip.err svg { color: var(--accent); }
+
+.busy { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-block: 70px; font-size: 21px; text-align: center; }
+.spinner { width: 54px; height: 54px; border-radius: 50%; border: 6px solid var(--line); border-top-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .spinner { animation: spin 0.9s linear infinite; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* check */
+.thumb { position: relative; border-radius: 12px; overflow: hidden; background: var(--sunken); cursor: pointer; }
+.thumb canvas { display: block; width: 100%; }
+.thumb span { position: absolute; right: 8px; bottom: 8px; background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 700; padding: 6px 10px; border-radius: 8px; box-shadow: 0 1px 6px rgba(0,0,0,0.25); }
+.legend { display: flex; gap: 8px 16px; flex-wrap: wrap; font-size: 15px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 20px; height: 20px; border-radius: 4px; display: inline-block; }
+.legend .x { background: var(--accent-soft); border: 3px solid var(--accent); }
+.legend .q { border: 3px dashed var(--amber); }
+.legend .n { background: var(--amber-soft); border-left: 5px solid var(--amber); }
+.table { display: flex; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.names { flex: none; width: 138px; border-right: 2px solid var(--ink); display: flex; flex-direction: column; }
+.names .hd { display: flex; align-items: center; padding: 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); background: var(--sunken); }
+.nm { border: 0; border-top: 1px solid var(--line); background: var(--surface); color: var(--ink); text-align: left; padding: 0 6px 0 8px; font: 700 13px/1.1 var(--f-ui); cursor: pointer; display: flex; flex-direction: column; justify-content: center; overflow: hidden; border-left: 5px solid transparent; }
+.nm small { font-weight: 400; color: var(--muted); font-size: 11px; }
+.nm .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100%; }
+.nm.ok { border-left-color: var(--ok); }
+.nm.chk { background: var(--amber-soft); border-left-color: var(--amber); }
+.nm.new { background: var(--amber-soft); border-left-color: var(--accent); }
+.nm img { display: block; max-width: 100%; height: 15px; object-fit: cover; object-position: left center; border-radius: 3px; margin-bottom: 2px; }
+.person img { max-width: 100%; height: 34px; object-fit: cover; object-position: left center; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+.must { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; font-size: 17px; font-weight: 700; }
+.nm.empty { color: var(--muted); font-weight: 400; }
+.nm.sep { box-shadow: inset 0 4px 0 var(--line); }
+.days { flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+.days canvas { display: block; }
+.swipe { font-size: 15px; color: var(--muted); margin: -6px 0 0; text-align: center; }
+.warn { background: var(--amber-soft); color: var(--ink); border-radius: 12px; padding: 12px 14px; font-size: 17px; }
+.badge { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.badge .num { font-size: 44px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.badge .what { font-size: 20px; color: var(--muted); }
+.msg { font-size: 17px; margin: 0; text-align: center; }
+.msg:empty { display: none; }
+.msg.err { color: var(--accent); font-weight: 700; }
+
+/* fix corners */
+.corner-head { display: flex; gap: 14px; align-items: center; }
+.corner-head svg { width: 74px; height: 56px; flex: none; }
+.corner-head p { margin: 0; font-size: 19px; }
+.view { position: relative; height: min(58vh, 460px); border-radius: 14px; overflow: hidden; background: #2A2F36; touch-action: none; cursor: grab; }
+.view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.zoom button { width: 48px; height: 48px; border-radius: 12px; border: 0; background: rgba(255,255,255,0.92); color: #10161D; font: 700 26px var(--f-ui); cursor: pointer; box-shadow: 0 1px 6px rgba(0,0,0,0.3); }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.tool { min-height: 58px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: 700 17px var(--f-ui); display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; padding: 6px 10px; }
+.tool svg { width: 22px; height: 22px; }
+.filetool { position: relative; overflow: hidden; }
+.filetool input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 200px; }
+.filetool:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.reopen { gap: 10px; }
+.reopen .tool { justify-content: flex-start; text-align: left; padding: 8px 14px; }
+.reopen .tool b { margin-left: auto; }
+.counter { min-height: 58px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); display: grid; grid-template-columns: 50px minmax(0, 1fr) 50px; align-items: center; }
+.counter button { height: 54px; border: 0; background: none; color: var(--ink); font: 700 28px var(--f-ui); cursor: pointer; }
+.counter span { text-align: center; font-weight: 700; font-size: 17px; }
+
+/* sheet */
+.veil { position: fixed; inset: 0; background: var(--shade); z-index: 20; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--bg); border-radius: 20px 20px 0 0; max-height: 88vh; overflow-y: auto; box-shadow: 0 -6px 30px rgba(0,0,0,0.3);
+  padding-block: 14px calc(18px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet-in { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.sheet-top { display: flex; justify-content: space-between; align-items: center; }
+.sheet-top h2 { margin: 0; font-size: 22px; }
+.x-btn { width: 48px; height: 48px; border-radius: 12px; border: 0; background: var(--sunken); color: var(--ink); font: 700 24px var(--f-ui); cursor: pointer; }
+.crop { width: 100%; border-radius: 10px; border: 2px solid var(--line); display: block; background: #fff; }
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choice { min-height: 56px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: 700 18px var(--f-ui); text-align: left; padding: 8px 14px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.choice .q { color: var(--muted); font-weight: 400; min-width: 44px; }
+.choice.on { border-color: var(--ok); background: var(--ok-soft); }
+.choice.best::after { content: "più simile"; margin-left: auto; font-size: 13px; font-weight: 700; color: var(--ok); }
+.choice.blank { color: var(--muted); }
+.newname { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; }
+select, input[type="text"] { font: 400 18px var(--f-ui); color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 9px 8px; width: 100%; min-width: 0; min-height: 50px; }
+.check { display: flex; align-items: center; gap: 10px; font-size: 17px; cursor: pointer; }
+.check input { width: 24px; height: 24px; accent-color: var(--accent); }
+
+/* done */
+.done { background: var(--ok-soft); border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.done svg { width: 64px; height: 64px; color: var(--ok); }
+.done .fname { font-weight: 700; word-break: break-word; }
+.list { background: var(--surface); border-radius: 14px; overflow: hidden; }
+.list div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 17px; }
+.list div:first-child { border-top: 0; }
+.list b { font-variant-numeric: tabular-nums; }
+.list .tot { background: var(--sunken); font-weight: 700; }
+
+/* settings */
+.card { background: var(--surface); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.card h2 { margin: 0; font-size: 21px; }
+.card p { margin: 0; font-size: 16px; color: var(--muted); }
+.seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.seg button { min-height: 52px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: 700 20px var(--f-ui); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.person { border: 2px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.person .l1 { display: grid; grid-template-columns: 86px minmax(0, 1fr) 46px; gap: 8px; align-items: center; }
+.mini { width: 46px; height: 46px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; font: 700 20px var(--f-ui); }
+input[type="range"] { width: 100%; accent-color: var(--accent); height: 32px; }
+.rangehead { display: flex; justify-content: space-between; font-size: 16px; }
+</style>
+
+<div class="app">
+  <div class="top">
+    <div class="brand"><i></i><span id="brandText">Mensa · Turno B</span></div>
+    <button class="gear" id="openSettings" aria-label="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+
+  <!-- HOME -->
+  <section class="screen" id="s-home">
+    <h1>Fotografa il turnario</h1>
+    <div class="month" role="group" aria-label="Mese del turnario">
+      <button class="arrow" id="mPrev" aria-label="Mese precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div><div class="lab">Mese del turnario</div><div class="val" id="mVal">OTTOBRE 2026</div></div>
+      <button class="arrow" id="mNext" aria-label="Mese successivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="big primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h3l2-3h6l2 3h3V19H4z"/><circle cx="12" cy="13" r="3.8"/></svg>
+      Scatta la foto
+      <input type="file" id="fileCam" accept="image/*" capture="environment" aria-label="Scatta la foto">
+    </div>
+    <div class="big second">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8 8.5"/></svg>
+      Scegli una foto già fatta
+      <input type="file" id="fileGal" accept="image/*" aria-label="Scegli una foto già fatta">
+    </div>
+    <div class="card reopen">
+      <h2>Modifica un foglio già creato</h2>
+      <button class="tool" id="openLast" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4z"/></svg>Ultimo foglio<b id="lastLabel"></b></button>
+      <div class="tool filetool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13l2 2 4-4"/></svg>Apri un file Excel creato<input type="file" id="fileXlsx" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Apri un file Excel creato"></div>
+    </div>
+    <div class="tip err" id="memNote" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg>
+      <span>Aperta così, la pagina non può ricordare niente dopo la chiusura. Per ritrovare personale e impostazioni: apri l'app dal link di Claude, oppure tocca <b>Apri un file Excel creato</b> e scegli l'ultimo file: dentro c'è tutta la memoria.</span></div>
+    <div class="tip" id="homeTip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
+      <span id="homeTipText">Foglio intero nella foto, appoggiato sul tavolo, con buona luce. Va bene anche la foto in verticale.</span></div>
+  </section>
+
+  <!-- BUSY -->
+  <section class="screen" id="s-busy" hidden>
+    <div class="busy"><div class="spinner"></div><span id="busyText">Leggo il turnario…</span></div>
+  </section>
+
+  <!-- CHECK -->
+  <section class="screen" id="s-check" hidden>
+    <h1>Controlla e crea il file</h1>
+    <p class="lead" id="checkNote" hidden></p>
+    <div class="thumb" id="thumb" role="button" tabindex="0" aria-label="Foto con la griglia trovata: tocca per sistemarla"><canvas id="thumbC"></canvas><span>Griglia storta? Tocca qui</span></div>
+    <div class="legend"><span><i class="x"></i>Presenza</span><span><i class="q"></i>Segno strano, non contato</span><span><i class="n"></i>Nome da controllare</span></div>
+    <div class="table"><div class="names" id="names"></div><div class="days" id="daysBox"><canvas id="daysC" tabindex="0" aria-label="Caselle dei giorni: tocca per cambiare"></canvas></div></div>
+    <p class="swipe">Tocca una casella per mettere o togliere la presenza. Tocca un nome per cambiarlo. Scorri a destra per gli altri giorni.</p>
+    <div class="warn" id="warn" hidden></div>
+    <div class="badge"><span class="num" id="total">0</span><span class="what">presenze in tutto</span></div>
+    <button class="big primary" id="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11.5"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20.5h14"/></svg>Crea il file Excel</button>
+    <button class="big second" id="makePdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>Crea il PDF</button>
+    <p class="msg" id="makeMsg"></p>
+    <button class="link" id="undo">Annulla le mie correzioni alle caselle</button>
+    <button class="link" id="restart">Ricomincia con un'altra foto</button>
+  </section>
+
+  <!-- FIX CORNERS -->
+  <section class="screen" id="s-fix" hidden>
+    <div class="corner-head"><svg viewBox="0 0 74 56" id="cornerPic" aria-hidden="true"></svg><p id="fixText"></p></div>
+    <div class="view" id="view"><canvas id="viewC"></canvas><div class="zoom"><button id="zIn" aria-label="Ingrandisci">+</button><button id="zOut" aria-label="Rimpicciolisci">−</button></div></div>
+    <p class="lead" id="fixHint">Trascina la foto col dito finché la <b>croce</b> è sull'angolo.</p>
+    <button class="big ok" id="fixNext">Avanti</button>
+    <div class="row2">
+      <button class="tool" id="fixRot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M19.5 15a8 8 0 1 1-1.9-8.4L20 10"/></svg>Gira foto</button>
+      <div class="counter"><button id="rMinus" aria-label="Una riga in meno">−</button><span id="rVal">righe auto</span><button id="rPlus" aria-label="Una riga in più">+</button></div>
+    </div>
+    <button class="link" id="fixBack">Indietro</button>
+  </section>
+
+  <!-- DONE -->
+  <section class="screen" id="s-done" hidden>
+    <div class="done">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+      <h1 id="dTitle">File Excel pronto</h1>
+      <span class="fname" id="dName"></span>
+    </div>
+    <p class="msg" id="doneMsg"></p>
+    <button class="big second" id="dAgain">Salva il file Excel</button>
+    <button class="big second" id="dPdf">Salva il PDF</button>
+    <button class="big second" id="dEdit">Torna al foglio per correggere</button>
+    <button class="big primary" id="dNew">Nuovo turnario</button>
+    <div class="list" id="dList"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen" id="s-set" hidden>
+    <button class="link" id="setBack" style="align-self:flex-start">← Torna indietro</button>
+    <h1>Impostazioni</h1>
+    <div class="card">
+      <h2>Turno</h2>
+      <div class="seg" id="turnoSeg"></div>
+      <p>Serve per il titolo e per le lettere D e N sotto i giorni.</p>
+    </div>
+    <div class="card">
+      <h2>Nomi conosciuti</h2>
+      <p>L'app impara la scritta di ogni nome quando crei il file e la riconosce i mesi successivi. Qui puoi correggere qualifica e nome, o toglierli.</p>
+      <div id="libList" style="display:flex;flex-direction:column;gap:10px"></div>
+      <button class="tool" id="libAdd">+ Aggiungi un nome</button>
+      <button class="link" id="libReset" hidden>Svuota l'elenco</button>
+    </div>
+    <div class="card">
+      <h2>Lettura delle caselle</h2>
+      <div><div class="rangehead"><label for="sens">Sensibilità all'inchiostro</label><b id="sensOut"></b></div><input type="range" id="sens" min="1" max="9" step="1"></div>
+      <div><div class="rangehead"><label for="namesW">Larghezza della zona nomi</label><b id="namesOut"></b></div><input type="range" id="namesW" min="20" max="80" step="2"></div>
+      <p>Alza la sensibilità se le P leggere non vengono trovate, abbassala se compaiono presenze dove non c'è niente.</p>
+    </div>
+    <div class="card">
+      <h2>Memoria</h2>
+      <p id="memStatus"></p>
+      <div class="tool filetool">Ripristina la memoria da un file Excel creato<input type="file" id="fileMem" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Ripristina la memoria da un file Excel creato"></div>
+    </div>
+    <div class="card">
+      <h2>Piè di pagina</h2>
+      <input type="text" id="footerIn" aria-label="Testo a destra nel piè di pagina" placeholder="Testo a destra in fondo alla pagina">
+      <p>Testo stampato in basso a destra su Excel e PDF. <b>{anno}</b> diventa l'anno del foglio. Resta solo su questo telefono.</p>
+    </div>
+    <div class="card" id="tryCard" hidden>
+      <h2>Prova</h2>
+      <button class="tool" id="trySample">Prova con la foto di esempio (giugno)</button>
+    </div>
+  </section>
+</div>
+
+<div class="veil" id="veil" hidden></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="sheet-in">
+    <div class="sheet-top"><h2 id="shTitle">Riga 1</h2><button class="x-btn" id="shClose" aria-label="Chiudi">×</button></div>
+    <p class="must" id="shMust" hidden></p>
+    <canvas class="crop" id="shCrop" width="720" height="100"></canvas>
+    <div class="choices" id="shChoices"></div>
+    <label class="check"><input type="checkbox" id="shSep">Riga grigia sopra questo nome</label>
+    <div class="card" style="padding:12px">
+      <b style="font-size:17px" id="shNewTitle">Nome nuovo</b>
+      <div class="newname"><select id="shQ" aria-label="Qualifica"></select><input type="text" id="shName" placeholder="COGNOME NOME" autocapitalize="characters" aria-label="Nome nuovo"></div>
+      <button class="tool" id="shAdd">Usa questo nome</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== Core: pure image analysis, no DOM =====
+// img: {data: Uint8ClampedArray RGBA or RGB, width, height, ch}
+const Core = (() => {
+  // Homography from unit square to quad [TL,TR,BR,BL]
+  function homography(q) {
+    const src = [[0,0],[1,0],[1,1],[0,1]];
+    const A = [], b = [];
+    for (let i = 0; i < 4; i++) {
+      const [u,v] = src[i], [x,y] = q[i];
+      A.push([u,v,1,0,0,0,-u*x,-v*x]); b.push(x);
+      A.push([0,0,0,u,v,1,-u*y,-v*y]); b.push(y);
+    }
+    // Gaussian elimination
+    const n = 8;
+    for (let c = 0; c < n; c++) {
+      let p = c;
+      for (let r = c+1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+      [A[c],A[p]] = [A[p],A[c]]; [b[c],b[p]] = [b[p],b[c]];
+      for (let r = 0; r < n; r++) {
+        if (r === c) continue;
+        const f = A[r][c] / A[c][c];
+        for (let k = c; k < n; k++) A[r][k] -= f*A[c][k];
+        b[r] -= f*b[c];
+      }
+    }
+    const h = b.map((v,i) => v / A[i][i]);
+    return (u, v) => {
+      const w = h[6]*u + h[7]*v + 1;
+      return [(h[0]*u + h[1]*v + h[2]) / w, (h[3]*u + h[4]*v + h[5]) / w];
+    };
+  }
+
+  function pixel(img, x, y, out) {
+    const W = img.width, H = img.height, ch = img.ch, d = img.data;
+    x = Math.min(W-1.001, Math.max(0, x)); y = Math.min(H-1.001, Math.max(0, y));
+    const x0 = x|0, y0 = y|0, fx = x-x0, fy = y-y0;
+    const i00 = (y0*W+x0)*ch, i10 = i00+ch, i01 = i00+W*ch, i11 = i01+ch;
+    for (let k = 0; k < 3; k++) {
+      out[k] = (d[i00+k]*(1-fx) + d[i10+k]*fx)*(1-fy) + (d[i01+k]*(1-fx) + d[i11+k]*fx)*fy;
+    }
+    return out;
+  }
+
+  // Rectify the region u in [u0,u1], v in [0,1] into a lum map (ink-aware).
+  // Returns {w,h,lum: Float32Array, red: Uint8Array}
+  function rectify(img, H, w, h, u0 = 0, u1 = 1) {
+    const lum = new Float32Array(w*h), red = new Uint8Array(w*h), px = [0,0,0];
+    for (let j = 0; j < h; j++) {
+      const v = (j + 0.5) / h;
+      for (let i = 0; i < w; i++) {
+        const u = u0 + (u1-u0) * (i + 0.5) / w;
+        const [x, y] = H(u, v);
+        pixel(img, x, y, px);
+        const k = j*w+i;
+        lum[k] = 0.299*px[0] + 0.587*px[1] + 0.114*px[2];
+        red[k] = (px[0] - (px[1] + px[2]) / 2 > 16 && px[0] > 80) ? 1 : 0;
+      }
+    }
+    return { w, h, lum, red };
+  }
+
+  function percentile(arr, p) {
+    const a = Array.from(arr).sort((x,y) => x-y);
+    return a[Math.min(a.length-1, Math.floor(p*a.length))];
+  }
+
+  // Dark map relative to local paper brightness (block background).
+  function darkMap(R, cols, rows, contrast, ignoreRed) {
+    const { w, h, lum, red } = R, dark = new Uint8Array(w*h);
+    const bw = w / cols, bh = h / rows;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      // background from a 3x3 block neighbourhood for stability
+      const x0 = Math.max(0, Math.floor((c-1)*bw)), x1 = Math.min(w, Math.ceil((c+2)*bw));
+      const y0 = Math.max(0, Math.floor((r-1)*bh)), y1 = Math.min(h, Math.ceil((r+2)*bh));
+      const vals = [];
+      for (let y = y0; y < y1; y += 2) for (let x = x0; x < x1; x += 2) vals.push(lum[y*w+x]);
+      const bg = percentile(vals, 0.85);
+      const thr = bg * (1 - contrast);
+      const cx0 = Math.floor(c*bw), cx1 = Math.floor((c+1)*bw), cy0 = Math.floor(r*bh), cy1 = Math.floor((r+1)*bh);
+      for (let y = cy0; y < cy1; y++) for (let x = cx0; x < cx1; x++) {
+        const k = y*w+x;
+        dark[k] = (lum[k] < thr && !(ignoreRed && red[k])) ? 1 : 0;
+      }
+    }
+    return dark;
+  }
+
+  // Snap expected grid lines to the strongest nearby line in the projection profile.
+  function snapLines(profile, n, len) {
+    const step = len / n, out = [];
+    for (let i = 0; i <= n; i++) {
+      const exp = i * step, win = step * 0.3;
+      let best = exp, bestV = -1;
+      for (let p = Math.max(0, Math.round(exp - win)); p <= Math.min(len-1, Math.round(exp + win)); p++) {
+        // smooth by 3
+        const v = (profile[p-1]||0) + profile[p] + (profile[p+1]||0);
+        if (v > bestV) { bestV = v; best = p; }
+      }
+      out.push({ pos: best, strength: bestV });
+    }
+    // only trust peaks clearly above typical level
+    const strengths = out.map(o => o.strength);
+    const med = percentile(strengths, 0.5);
+    return out.map((o, i) => (o.strength >= med * 0.5 ? o.pos : i * step));
+  }
+
+  // Lines of a rectified grid are close to evenly spaced: fit a smooth curve and replace outliers
+  // (an ink stroke or a crossing line taken for a ruling line) with the fitted position.
+  function robust(pos, step) {
+    const n = pos.length; if (n < 5) return pos;
+    let keep = pos.map(() => true), coef = null;
+    for (let it = 0; it < 4; it++) {
+      // least squares p = c0 + c1 i + c2 i^2 on kept points
+      const M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], V = [0, 0, 0];
+      for (let i = 0; i < n; i++) if (keep[i]) { const f = [1, i, i * i]; for (let a = 0; a < 3; a++) { V[a] += f[a] * pos[i]; for (let b = 0; b < 3; b++) M[a][b] += f[a] * f[b]; } }
+      const det = (m) => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+      const D = det(M); if (Math.abs(D) < 1e-9) break;
+      coef = [0, 1, 2].map(k => det(M.map((row, r) => row.map((v, c) => c === k ? V[r] : v))) / D);
+      let changed = false;
+      for (let i = 0; i < n; i++) { const fit = coef[0] + coef[1] * i + coef[2] * i * i, ok = Math.abs(pos[i] - fit) <= step * 0.18; if (ok !== keep[i]) { keep[i] = ok; changed = true; } }
+      if (!changed) break;
+    }
+    if (!coef || keep.filter(Boolean).length < n * 0.5) return pos;
+    return pos.map((p, i) => keep[i] ? p : coef[0] + coef[1] * i + coef[2] * i * i);
+  }
+
+  function gridLines(dark, w, h, cols, rows) {
+    // column profile: count dark pixels per x along full height (long vertical lines)
+    const colP = new Float32Array(w), rowP = new Float32Array(h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (dark[y*w+x]) { colP[x]++; rowP[y]++; }
+    let xs = robust(snapLines(colP, cols, w), w / cols), ys = robust(snapLines(rowP, rows, h), h / rows);
+    // enforce monotonic and reasonable spacing
+    const fix = (arr, n, len) => {
+      const step = len / n;
+      for (let i = 1; i < arr.length; i++) if (arr[i] - arr[i-1] < step * 0.5) arr[i] = arr[i-1] + step;
+      return arr;
+    };
+    return { xs: fix(xs, cols, w), ys: fix(ys, rows, h) };
+  }
+
+  // Features of one cell's ink, measured on its main pen stroke
+  function cellFeatures(dark, w, x0, x1, y0, y1) {
+    const cw = x1 - x0, ch = y1 - y0;
+    const ix0 = Math.round(x0 + cw*0.13), ix1 = Math.round(x1 - cw*0.13);
+    const iy0 = Math.round(y0 + ch*0.13), iy1 = Math.round(y1 - ch*0.13);
+    const W = ix1 - ix0, Hh = iy1 - iy0;
+    if (W < 4 || Hh < 4) return { ink: 0 };
+    const m = new Uint8Array(W*Hh);
+    for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) m[y*W+x] = dark[(iy0+y)*w + ix0 + x];
+    // clear ruling lines that cross the whole inner box
+    for (let x = 0; x < W; x++) { let s = 0; for (let y = 0; y < Hh; y++) s += m[y*W+x]; if (s > Hh*0.75) for (let y = 0; y < Hh; y++) m[y*W+x] = 0; }
+    for (let y = 0; y < Hh; y++) { let s = 0; for (let x = 0; x < W; x++) s += m[y*W+x]; if (s > W*0.75) for (let x = 0; x < W; x++) m[y*W+x] = 0; }
+    // connected components (8-neighbour)
+    const lab = new Int32Array(W*Hh), comps = [];
+    const stack = [];
+    for (let s = 0; s < W*Hh; s++) {
+      if (!m[s] || lab[s]) continue;
+      const id = comps.length + 1, c = { n: 0, x0: W, x1: 0, y0: Hh, y1: 0, px: [] };
+      lab[s] = id; stack.push(s);
+      while (stack.length) {
+        const p = stack.pop(), px = p % W, py = (p / W) | 0;
+        c.n++; c.px.push(p);
+        if (px < c.x0) c.x0 = px; if (px > c.x1) c.x1 = px; if (py < c.y0) c.y0 = py; if (py > c.y1) c.y1 = py;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const qx = px+dx, qy = py+dy;
+          if (qx < 0 || qy < 0 || qx >= W || qy >= Hh) continue;
+          const q = qy*W+qx;
+          if (m[q] && !lab[q]) { lab[q] = id; stack.push(q); }
+        }
+      }
+      comps.push(c);
+    }
+    const area = W*Hh, minN = area * 0.012;
+    const keep = comps.filter(c => {
+      if (c.n < minN) return false;
+      const cwid = (c.x1 - c.x0 + 1) / W, chei = (c.y1 - c.y0 + 1) / Hh;
+      // leftover of a grid rule hugging the left/right edge
+      if (cwid < 0.16 && (c.x0 <= 1 || c.x1 >= W-2)) return false;
+      if (chei < 0.16 && (c.y0 <= 1 || c.y1 >= Hh-2)) return false;
+      return true;
+    });
+    let total = 0; for (const c of keep) total += c.n;
+    const ink = total / area;
+    if (!keep.length) return { ink: 0 };
+    keep.sort((a, b) => b.n - a.n);
+    const M = keep[0];
+    const bw = (M.x1 - M.x0 + 1) / W, bh = (M.y1 - M.y0 + 1) / Hh;
+    // 3x3 occupancy of the main stroke inside its own box
+    const g = new Float32Array(9), gw = M.x1 - M.x0 + 1, gh = M.y1 - M.y0 + 1;
+    for (const p of M.px) {
+      const gx = Math.min(2, Math.floor(((p % W) - M.x0) * 3 / gw)), gy = Math.min(2, Math.floor((((p / W) | 0) - M.y0) * 3 / gh));
+      g[gy*3+gx]++;
+    }
+    for (let i = 0; i < 9; i++) g[i] /= M.n;
+    const dens = M.n / (gw * gh);
+    let ux0 = W, ux1 = 0, uy0 = Hh, uy1 = 0;
+    for (const c of keep) { ux0 = Math.min(ux0, c.x0); ux1 = Math.max(ux1, c.x1); uy0 = Math.min(uy0, c.y0); uy1 = Math.max(uy1, c.y1); }
+    const ubw = (ux1 - ux0 + 1) / W, ubh = (uy1 - uy0 + 1) / Hh;
+    return { ink, bw, bh, ubw, ubh, dens, g: Array.from(g), parts: keep.length, mainShare: M.n / total };
+  }
+
+  // state: 0 empty, 1 presence (X), 2 ink that does not look like a P (not counted)
+  function classify(f, minInk) {
+    if (!f || f.ink < minInk) return 0;
+    if (f.ubh < 0.3 && f.ubw > 0.4) return 0;        // a crossing line
+    if (f.bw < 0.1) return 0;                        // only slivers of a grid rule
+    if (f.ubh < 0.5 && f.dens > 0.45) return 2;      // small dense print (e.g. SP)
+    if (f.bh < 0.5 && f.dens > 0.55) return 2;       // dense print next to other marks
+    if (f.ubh < 0.4) return 2;                       // too small for a handwritten letter
+    if (f.bw < 0.18 && f.ubw < 0.28) return 2;       // a lone vertical stroke, no bowl
+    const g = f.g;
+    if (f.bh > 0.45 && f.bw > 0.3) {
+      const top = g[1] + g[2], botRight = g[8] + g[7] * 0.5;
+      if (botRight > top + 0.06 && g[2] < 0.06) return 2; // L-shaped
+    }
+    return 1;
+  }
+
+  // Follow each ruling line locally (bent paper, imprecise corners): one position per row/column band
+  function refineMesh(dark, w, h, xs, ys, cols, rows) {
+    const cw = w / cols, ch = h / rows;
+    const smooth = (vals, base) => { // vals: {p, s}; weak -> base; then median of 3 on residuals
+      const res = vals.map((v, k) => v.s >= 0.6 ? v.p - base : NaN);
+      for (let k = 0; k < res.length; k++) if (isNaN(res[k])) {
+        let a = k - 1, b = k + 1; while (a >= 0 && isNaN(res[a])) a--; while (b < res.length && isNaN(res[b])) b++;
+        res[k] = a >= 0 && b < res.length ? (res[a] + res[b]) / 2 : a >= 0 ? res[a] : b < res.length ? res[b] : 0;
+      }
+      // median of the 5 nearest bands (window kept inside the line, so the first and last cells are smoothed too)
+      const L = res.length, win = Math.min(5, L);
+      return res.map((r, k) => { const a = Math.max(0, Math.min(L - win, k - 2)); const t = res.slice(a, a + win).sort((p, q) => p - q); return base + t[Math.floor(win / 2)]; });
+    };
+    const vx = [];
+    for (let i = 0; i <= cols; i++) {
+      const vals = [];
+      for (let j = 0; j < rows; j++) {
+        const y0 = Math.round(ys[j] + (ys[j + 1] - ys[j]) * 0.12), y1 = Math.round(ys[j + 1] - (ys[j + 1] - ys[j]) * 0.12);
+        let best = xs[i], bv = -1;
+        for (let x = Math.max(0, Math.round(xs[i] - cw * 0.3)); x <= Math.min(w - 1, Math.round(xs[i] + cw * 0.3)); x++) {
+          let v = 0; for (let y = y0; y < y1; y++) v += dark[y * w + x];
+          if (v > bv) { bv = v; best = x; }
+        }
+        vals.push({ p: best, s: bv / Math.max(1, y1 - y0) });
+      }
+      vx.push(smooth(vals, xs[i]));
+    }
+    const hy = [];
+    for (let j = 0; j <= rows; j++) {
+      const vals = [];
+      for (let i = 0; i < cols; i++) {
+        const x0 = Math.round(xs[i] + (xs[i + 1] - xs[i]) * 0.12), x1 = Math.round(xs[i + 1] - (xs[i + 1] - xs[i]) * 0.12);
+        let best = ys[j], bv = -1;
+        for (let y = Math.max(0, Math.round(ys[j] - ch * 0.3)); y <= Math.min(h - 1, Math.round(ys[j] + ch * 0.3)); y++) {
+          let v = 0; for (let x = x0; x < x1; x++) v += dark[y * w + x];
+          if (v > bv) { bv = v; best = y; }
+        }
+        vals.push({ p: best, s: bv / Math.max(1, x1 - x0) });
+      }
+      hy.push(smooth(vals, ys[j]));
+    }
+    // keep lines ordered
+    for (let i = 1; i <= cols; i++) for (let j = 0; j < rows; j++) if (vx[i][j] < vx[i - 1][j] + cw * 0.4) vx[i][j] = vx[i - 1][j] + cw * 0.4;
+    for (let j = 1; j <= rows; j++) for (let i = 0; i < cols; i++) if (hy[j][i] < hy[j - 1][i] + ch * 0.4) hy[j][i] = hy[j - 1][i] + ch * 0.4;
+    return { vx, hy };
+  }
+
+  function analyze(img, quad, cols, rows, opts) {
+    const o = Object.assign({ contrast: 0.3, ignoreRed: true, px: 34 }, opts);
+    const H = homography(quad);
+    const w = cols * o.px, h = rows * o.px;
+    const R = rectify(img, H, w, h);
+    const dark = darkMap(R, cols, rows, o.contrast, o.ignoreRed);
+    const { xs, ys } = gridLines(dark, w, h, cols, rows);
+    const { vx, hy } = refineMesh(dark, w, h, xs, ys, cols, rows);
+    const feats = [];
+    for (let r = 0; r < rows; r++) {
+      const row = [];
+      for (let c = 0; c < cols; c++) row.push(cellFeatures(dark, w, vx[c][r], vx[c + 1][r], hy[r][c], hy[r + 1][c]));
+      feats.push(row);
+    }
+    // cell box (u0,u1,v0,v1) in unit square of the quad
+    const cell = (r, c) => [vx[c][r] / w, vx[c + 1][r] / w, hy[r][c] / h, hy[r + 1][c] / h];
+    return { feats, xs: xs.map(x => x / w), ys: ys.map(y => y / h), H, cell, cols, rows,
+      vx: vx.map(a => a.map(x => x / w)), hy: hy.map(a => a.map(y => y / h)) };
+  }
+
+  // Count the rows between the top and bottom edges of a quad (period of horizontal lines)
+  function estimateRows(img, quad, cols) {
+    const H = homography(quad), w = Math.min(400, cols * 10), h = 700;
+    const R = rectify(img, H, w, h), lum = R.lum, prof = new Float32Array(h);
+    const bg = percentile(lum.filter((_, k) => k % 7 === 0), 0.85);
+    for (let y = 0; y < h; y++) { let s = 0; for (let x = 0; x < w; x++) if (lum[y * w + x] < bg * 0.72) s++; prof[y] = s / w; }
+    let mean = 0; for (const v of prof) mean += v; mean /= h;
+    let best = 0, bp = 0;
+    for (let p = Math.round(h / 70); p <= Math.round(h / 3); p++) {
+      let c = 0; for (let y = 0; y + p < h; y++) c += (prof[y] - mean) * (prof[y + p] - mean);
+      c /= (h - p);
+      if (c > best * 1.08) { best = c; bp = p; }
+    }
+    return bp ? Math.max(1, Math.round(h / bp)) : 0;
+  }
+
+  // Sample any region (u0..u1, v0..v1 of the quad's unit square) into an RGBA ImageData-like buffer
+  function sampleRegion(img, H, u0, u1, v0, v1, W, Hh) {
+    const out = new Uint8ClampedArray(W * Hh * 4), px = [0, 0, 0];
+    for (let j = 0; j < Hh; j++) for (let i = 0; i < W; i++) {
+      const [x, y] = H(u0 + (u1 - u0) * (i + 0.5) / W, v0 + (v1 - v0) * (j + 0.5) / Hh), o = (j * W + i) * 4;
+      if (x < 0 || y < 0 || x >= img.width || y >= img.height) { out[o] = out[o + 1] = out[o + 2] = 200; out[o + 3] = 255; continue; }
+      pixel(img, x, y, px); out[o] = px[0]; out[o + 1] = px[1]; out[o + 2] = px[2]; out[o + 3] = 255;
+    }
+    return out;
+  }
+
+  // Row lines inside the names area (left of the grid). Each line is searched as a straight segment whose
+  // right end starts near the grid and whose left end may drift (rotated or bent paper). Result: res.nl[j] = {l, r} (v at u=-nameFrac and u=0).
+  function nameMesh(img, res, nameFrac) {
+    const rows = res.rows, rh = 20, w = 240;
+    const vmin = -0.7 / rows, vmax = 1 + 0.7 / rows, H2 = Math.round(rows * rh * (vmax - vmin));
+    const buf = sampleRegion(img, res.H, -nameFrac, 0, vmin, vmax, w, H2);
+    const lum = new Float32Array(w * H2);
+    for (let k = 0; k < lum.length; k++) lum[k] = 0.299 * buf[k * 4] + 0.587 * buf[k * 4 + 1] + 0.114 * buf[k * 4 + 2];
+    const bg = percentile(lum.filter((_, k) => k % 5 === 0), 0.85) || 1;
+    const dark = new Uint8Array(w * H2);
+    for (let k = 0; k < dark.length; k++) { const R = buf[k * 4], G = buf[k * 4 + 1], B = buf[k * 4 + 2]; dark[k] = lum[k] < bg * 0.75 && !(R - (G + B) / 2 > 16 && R > 80) ? 1 : 0; }
+    const toY = (v) => (v - vmin) / (vmax - vmin) * H2, toV = (y) => vmin + y / H2 * (vmax - vmin);
+    const nl = [];
+    for (let j = 0; j <= rows; j++) {
+      const pr = toY(res.hy[j][0]), pl = j > 0 && nl[j - 1].ok ? pr + (nl[j - 1].yl - nl[j - 1].yr) : pr;
+      let best = null, bs = -1;
+      for (let dr = -Math.round(rh * 0.25); dr <= Math.round(rh * 0.25); dr++) for (let dl = -Math.round(rh * 0.5); dl <= Math.round(rh * 0.5); dl++) {
+        const yr = pr + dr, yl = pl + dl; let sc = 0;
+        for (let x = 0; x < w; x += 2) { const y = Math.round(yl + (yr - yl) * x / (w - 1)); if (y >= 0 && y < H2 - 1 && (dark[y * w + x] || dark[(y + 1) * w + x])) sc++; }
+        if (sc > bs) { bs = sc; best = { yl, yr }; }
+      }
+      const ok = bs >= w / 2 * 0.55;
+      nl.push(ok ? { yl: best.yl, yr: best.yr, ok } : { yl: pl, yr: pr, ok });
+    }
+    for (let j = 1; j <= rows; j++) {
+      if (nl[j].yl < nl[j - 1].yl + rh * 0.4) nl[j].yl = nl[j - 1].yl + rh * 0.4;
+      if (nl[j].yr < nl[j - 1].yr + rh * 0.4) nl[j].yr = nl[j - 1].yr + rh * 0.4;
+    }
+    res.nl = nl.map(o => ({ l: toV(o.yl), r: toV(o.yr) })); res.nvFrac = nameFrac;
+    return res.nl;
+  }
+  // Picture of one row's names area, following the row lines found by nameMesh. RGBA buffer W x Hh
+  function sampleNameRow(img, res, r, nameFrac, W, Hh, pad) {
+    if (!res.nl || res.nvFrac !== nameFrac) nameMesh(img, res, nameFrac);
+    const out = new Uint8ClampedArray(W * Hh * 4), px = [0, 0, 0], a = res.nl[r], b = res.nl[r + 1];
+    for (let i = 0; i < W; i++) {
+      const t = (i + 0.5) / W, u = -nameFrac + nameFrac * t;
+      const v0 = a.l + (a.r - a.l) * t, v1 = b.l + (b.r - b.l) * t, dv = v1 - v0;
+      for (let j = 0; j < Hh; j++) {
+        const v = v0 - dv * pad + (dv * (1 + 2 * pad)) * (j + 0.5) / Hh, [x, y] = res.H(u, v), o = (j * W + i) * 4;
+        if (x < 0 || y < 0 || x >= img.width || y >= img.height) { out[o] = out[o + 1] = out[o + 2] = 200; out[o + 3] = 255; continue; }
+        pixel(img, x, y, px); out[o] = px[0]; out[o + 1] = px[1]; out[o + 2] = px[2]; out[o + 3] = 255;
+      }
+    }
+    return out;
+  }
+
+  // Signature of a row's name strip: blurred ink map, zero-mean and unit-norm. Also returns ink amount.
+  const SW = 128, SH = 14;
+  function signature(img, res, r, nameFrac) {
+    const WF = Math.round(SW * 2 / 0.82), full = sampleNameRow(img, res, r, nameFrac, WF, SH * 2, -0.14);
+    const off = Math.round(WF * 0.16);
+    const buf = new Uint8ClampedArray(SW * 2 * SH * 2 * 4);
+    for (let y = 0; y < SH * 2; y++) buf.set(full.subarray((y * WF + off) * 4, (y * WF + off + SW * 2) * 4), y * SW * 2 * 4);
+    const lum = new Float32Array(SW * SH * 4);
+    for (let k = 0; k < lum.length; k++) { const R = buf[k * 4], G = buf[k * 4 + 1], B = buf[k * 4 + 2]; lum[k] = (R - (G + B) / 2 > 16 && R > 80) ? 255 : 0.299 * R + 0.587 * G + 0.114 * B; }
+    const bg = percentile(lum, 0.85) || 1;
+    const s = new Float32Array(SW * SH);
+    for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) {
+      let a = 0; for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) a += Math.max(0, 1 - lum[(y * 2 + dy) * SW * 2 + x * 2 + dx] / bg);
+      s[y * SW + x] = a / 4;
+    }
+    let ink = 0; for (const v of s) ink += v > 0.12 ? 1 : 0; ink /= s.length;
+    const b = new Float32Array(SW * SH);
+    for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) {
+      let a = 0, n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && yy < SH && xx >= 0 && xx < SW) { a += s[yy * SW + xx]; n++; } }
+      b[y * SW + x] = a / n;
+    }
+    let m = 0; for (const v of b) m += v; m /= b.length;
+    let nn = 0; for (let k = 0; k < b.length; k++) { b[k] -= m; nn += b[k] * b[k]; }
+    nn = Math.sqrt(nn) || 1; for (let k = 0; k < b.length; k++) b[k] /= nn;
+    return { sig: b, ink };
+  }
+  function similarity(a, b) {
+    let best = -1;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -8; dx <= 8; dx++) {
+      let s = 0;
+      for (let y = Math.max(0, -dy); y < Math.min(SH, SH - dy); y++) {
+        const ra = y * SW, rb = (y + dy) * SW;
+        for (let x = Math.max(0, -dx); x < Math.min(SW, SW - dx); x++) s += a[ra + x] * b[rb + x + dx];
+      }
+      if (s > best) best = s;
+    }
+    return best;
+  }
+
+  return { homography, rectify, analyze, classify, pixel, estimateRows, sampleRegion, signature, similarity, nameMesh, sampleNameRow, SW, SH };
+})();
+
+
+</script>
+<script>
+// ===== Detect: find the day grid in a photo (orientation + 4 corners), no AI =====
+// img: {data, width, height, ch}; returns {rotation (deg cw), quad [[x,y]x4] in rotated full-res coords, rows, cells} or null
+const Detect = (() => {
+  function prep(img, maxSide) {
+    const k = Math.min(1, maxSide / Math.max(img.width, img.height));
+    const w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+    const g = new Float32Array(w * h), red = new Uint8Array(w * h), d = img.data, ch = img.ch;
+    for (let y = 0; y < h; y++) {
+      const sy = Math.min(img.height - 1, Math.floor((y + 0.5) / k));
+      for (let x = 0; x < w; x++) {
+        const sx = Math.min(img.width - 1, Math.floor((x + 0.5) / k)), i = (sy * img.width + sx) * ch;
+        const r = d[i], gg = d[i + 1], b = d[i + 2];
+        g[y * w + x] = 0.299 * r + 0.587 * gg + 0.114 * b;
+        red[y * w + x] = (r - (gg + b) / 2 > 16 && r > 80) ? 1 : 0;
+      }
+    }
+    return { w, h, g, red, k };
+  }
+
+  function rot90(a, w, h, Ctor) { // clockwise; returns array of size h*w with width h
+    const o = new Ctor(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) o[x * h + (h - 1 - y)] = a[y * w + x];
+    return o;
+  }
+  function rotate(P, times) {
+    let { w, h, g, red } = P;
+    for (let t = 0; t < times; t++) { g = rot90(g, w, h, Float32Array); red = rot90(red, w, h, Uint8Array); const tmp = w; w = h; h = tmp; }
+    return { w, h, g, red, k: P.k };
+  }
+
+  function darkMask(P) {
+    const { w, h, g, red } = P, I = new Float64Array((w + 1) * (h + 1));
+    for (let y = 0; y < h; y++) { let s = 0; for (let x = 0; x < w; x++) { s += g[y * w + x]; I[(y + 1) * (w + 1) + x + 1] = I[y * (w + 1) + x + 1] + s; } }
+    const r = Math.max(6, Math.round(Math.min(w, h) / 50)), m = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) {
+      const y0 = Math.max(0, y - r), y1 = Math.min(h, y + r + 1);
+      for (let x = 0; x < w; x++) {
+        const x0 = Math.max(0, x - r), x1 = Math.min(w, x + r + 1);
+        const mean = (I[y1 * (w + 1) + x1] - I[y0 * (w + 1) + x1] - I[y1 * (w + 1) + x0] + I[y0 * (w + 1) + x0]) / ((x1 - x0) * (y1 - y0));
+        const k = y * w + x;
+        m[k] = (g[k] < mean * 0.86 && g[k] < 200 && !red[k]) ? 1 : 0;
+      }
+    }
+    return m;
+  }
+  function transpose(m, w, h) { const o = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) o[x * h + y] = m[y * w + x]; return o; }
+
+  // Near-vertical lines: x = x0 + (y - h/2) * t
+  function vLines(m, w, h) {
+    const T = []; for (let t = -0.12; t <= 0.1201; t += 0.01) T.push(t);
+    const acc = T.map(() => new Float32Array(w)), hc = h / 2;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (!m[y * w + x]) continue;
+      const dy = y - hc;
+      for (let ti = 0; ti < T.length; ti++) { const x0 = Math.round(x - dy * T[ti]); if (x0 >= 0 && x0 < w) acc[ti][x0]++; }
+    }
+    const cand = [];
+    for (let ti = 0; ti < T.length; ti++) {
+      const a = acc[ti];
+      for (let x = 7; x < w - 7; x++) {
+        const v = a[x - 1] * 0.5 + a[x] + a[x + 1] * 0.5;
+        if (v < h * 0.12) continue;
+        const side = Math.max(a[x - 7] + a[x - 6] + a[x - 5], 0) / 3 * 2 + 0, side2 = (a[x + 5] + a[x + 6] + a[x + 7]) / 3 * 2;
+        const prom = v - Math.max(side, side2);
+        if (prom > h * 0.08) cand.push({ x0: x, t: T[ti], v: prom });
+      }
+    }
+    cand.sort((p, q) => q.v - p.v);
+    const lines = [];
+    for (const c of cand) {
+      if (lines.length > 220) break;
+      if (lines.some(l => Math.abs(l.x0 - c.x0) < 3.5)) continue;
+      lines.push(c);
+    }
+    if (!lines.length) return [];
+    const vs = lines.map(l => l.v).sort((a, b) => b - a), ref = vs[Math.min(vs.length - 1, 8)];
+    return lines.filter(l => l.v >= ref * 0.3).sort((a, b) => a.x0 - b.x0);
+  }
+
+  // Longest chain of evenly spaced lines; allowGap fills single missing lines
+  function bestRun(lines, len, allowGap, tol = 0.22) {
+    const n = lines.length, minG = len * 0.008, maxG = len * 0.09;
+    let best = null;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const g0 = lines[j].x0 - lines[i].x0;
+      if (g0 < minG) continue; if (g0 > maxG) break;
+      const run = [lines[i], lines[j]]; let s = g0, last = j, missing = 0;
+      while (true) {
+        const prev = run[run.length - 1], exp = prev.x0 + s;
+        let pick = -1, pd = s * tol;
+        // among lines close to the expected place prefer the strongest one (a real ruling line beats a stroke)
+        let pscore = -Infinity;
+        for (let k = last + 1; k < n && lines[k].x0 < exp + s * 0.3; k++) {
+          const dd = Math.abs(lines[k].x0 - exp); if (dd >= pd) continue;
+          const sc = (lines[k].cov != null ? lines[k].cov : 0.5) - dd / s; if (sc > pscore) { pscore = sc; pick = k; }
+        }
+        if (pick >= 0) { run.push(lines[pick]); last = pick; missing = 0; }
+        else if (allowGap && missing < 1) {
+          let pick2 = -1, pd2 = s * tol; const exp2 = prev.x0 + 2 * s;
+          for (let k = last + 1; k < n && lines[k].x0 < exp2 + s * 0.3; k++) { const dd = Math.abs(lines[k].x0 - exp2); if (dd < pd2) { pd2 = dd; pick2 = k; } }
+          if (pick2 < 0) break;
+          const L = lines[pick2]; run.push({ x0: (prev.x0 + L.x0) / 2, t: (prev.t + L.t) / 2, v: 0, filled: true }, L); last = pick2; missing = 1;
+        } else break;
+        const m = run.length, k3 = Math.min(6, m - 1);
+        s = (run[m - 1].x0 - run[m - 1 - k3].x0) / k3;
+      }
+      if (!best || run.length > best.length) best = run;
+    }
+    return best || [];
+  }
+
+  const score = (r) => r.reduce((a, l) => a + l.v, 0);
+  function analyzeOrientation(P) {
+    const m = darkMask(P);
+    const cols = bestRun(vLines(m, P.w, P.h), P.w, true);
+    return { m, cols, score: score(cols) / P.h };
+  }
+  // coverage of a horizontal line (from transposed space) over x in [xa, xb]
+  function coverage(P, m, L, xa, xb) {
+    let n = 0, c = 0;
+    for (let x = Math.max(0, Math.round(xa)); x < Math.min(P.w, Math.round(xb)); x++) {
+      const y = Math.round(L.x0 + (x - P.w / 2) * L.t); c++;
+      if (y < 1 || y >= P.h - 1) continue;
+      if (m[y * P.w + x] || m[(y - 1) * P.w + x] || m[(y + 1) * P.w + x]) n++;
+    }
+    return c ? n / c : 0;
+  }
+  // y of a horizontal line at column x
+  const yAt = (P, L, x) => L.x0 + (x - P.w / 2) * L.t;
+  function rowsOf(P, R) {
+    const hl = vLines(transpose(R.m, P.w, P.h), P.h, P.w);
+    const xa = R.cols[0].x0, xb = R.cols[R.cols.length - 1].x0, Wg = xb - xa;
+    const inner = [], nl = [], nr = [];
+    for (const l of hl) {
+      const cv = coverage(P, R.m, l, xa, xb); if (cv >= 0.45) inner.push(Object.assign({}, l, { cov: cv }));
+      if (coverage(P, R.m, l, xa - 0.3 * Wg, xa - 0.06 * Wg) >= 0.6) nl.push(yAt(P, l, xa));
+      if (coverage(P, R.m, l, xb + 0.06 * Wg, xb + 0.3 * Wg) >= 0.6) nr.push(yAt(P, l, xb));
+    }
+    return { run: bestRun(inner, P.h, false, 0.3), namesLeft: nl.length, namesRight: nr.length };
+  }
+
+  function run(img, days) {
+    const P0 = prep(img, 900);
+    const A = analyzeOrientation(P0), P1 = rotate(P0, 1), B = analyzeOrientation(P1);
+    let rot = A.score >= B.score ? 0 : 1;
+    let P = rot ? P1 : P0, R = rot ? B : A;
+    if (R.cols.length < 16) return null;
+    let rows = rowsOf(P, R);
+    if (rows.namesRight > rows.namesLeft) { // names on the right: upside down
+      rot += 2; P = rotate(P, 2); R = analyzeOrientation(P);
+      if (R.cols.length < 16) return null;
+      rows = rowsOf(P, R);
+    }
+    const Rw = rows.run;
+    if (Rw.length < 3) return null;
+    let cols = R.cols.slice();
+    const sp = (cols[cols.length - 1].x0 - cols[0].x0) / (cols.length - 1);
+    while (cols.length - 1 < days && cols.length - 1 >= days - 2) { const L = cols[cols.length - 1]; cols.push({ x0: L.x0 + sp, t: L.t, v: 0, filled: true }); }
+    if (cols.length - 1 < days) return null;
+    cols = cols.slice(0, days + 1);
+    const vL = cols[0], vR = cols[cols.length - 1], hT = Rw[0], hB = Rw[Rw.length - 1];
+    const W = P.w, H = P.h, m = R.m;
+    const xOf = (v, y) => v.x0 + (y - H / 2) * v.t, yOf = (hh, x) => hh.x0 + (x - W / 2) * hh.t;
+    const cw = (xOf(vR, H / 2) - xOf(vL, H / 2)) / days, rh = (hT && hB ? (yOf(hB, W / 2) - yOf(hT, W / 2)) / (Rw.length - 1) : cw);
+    const fit = (pts) => { // least squares q = a + b p
+      if (pts.length < 2) return null;
+      let n = pts.length, sp = 0, sq = 0, spp = 0, spq = 0;
+      for (const [p, q] of pts) { sp += p; sq += q; spp += p * p; spq += p * q; }
+      const d = n * spp - sp * sp; if (Math.abs(d) < 1e-9) return null;
+      const bb = (n * spq - sp * sq) / d; return { a: (sq - bb * sp) / n, b: bb };
+    };
+    const dark = (x, y) => (x >= 0 && y >= 0 && x < W && y < H && m[y * W + x]) ? 1 : 0;
+    // local refinement of a horizontal edge between x0..x1 near line hh
+    const edgeH = (hh, x0, x1) => {
+      const pts = [], half = Math.max(1, Math.round(cw * 0.3)), rad = Math.max(2, Math.round(rh * 0.3));
+      for (let i = 0; i < 8; i++) {
+        const x = Math.round(x0 + (x1 - x0) * (i + 0.5) / 8), py = Math.round(yOf(hh, x));
+        let best = py, bv = -1;
+        for (let y = py - rad; y <= py + rad; y++) { let v = 0; for (let k = -half; k <= half; k++) v += dark(x + k, y); if (v > bv) { bv = v; best = y; } }
+        if (bv > half) pts.push([x, best]);
+      }
+      return fit(pts);
+    };
+    const edgeV = (vv, y0, y1) => {
+      const pts = [], half = Math.max(1, Math.round(rh * 0.3)), rad = Math.max(2, Math.round(cw * 0.3));
+      for (let i = 0; i < 8; i++) {
+        const y = Math.round(y0 + (y1 - y0) * (i + 0.5) / 8), px = Math.round(xOf(vv, y));
+        let best = px, bv = -1;
+        for (let x = px - rad; x <= px + rad; x++) { let v = 0; for (let k = -half; k <= half; k++) v += dark(x, y + k); if (v > bv) { bv = v; best = x; } }
+        if (bv > half) pts.push([y, best]);
+      }
+      return fit(pts);
+    };
+    const corner = (v, hh, sx, sy) => {
+      // start from the Hough intersection, then refine with local edge fits
+      let x = xOf(v, H / 2), y = yOf(hh, x);
+      for (let it = 0; it < 3; it++) { x = xOf(v, y); y = yOf(hh, x); }
+      const eh = edgeH(hh, x, x + sx * 6 * cw), ev = edgeV(v, y, y + sy * 4 * rh);
+      if (eh && ev) for (let it = 0; it < 4; it++) { x = ev.a + ev.b * y; y = eh.a + eh.b * x; }
+      return [x, y];
+    };
+    const quad = [corner(vL, hT, 1, 1), corner(vR, hT, -1, 1), corner(vR, hB, -1, -1), corner(vL, hB, 1, -1)].map(([x, y]) => [x / P.k, y / P.k]);
+    return { rotation: (rot % 4) * 90, quad, rows: Rw.length - 1, cells: R.cols.length - 1 };
+  }
+  return { run, coverage, analyzeOrientation, prep, rotate, darkMask, vLines, bestRun, transpose };
+})();
+
+
+</script>
+<script>
+// ===== XLSX writer (no library): copy of the original "Mensa" sheet (formats, sizes, print settings) =====
+const Xlsx = (() => {
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = (b) => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const enc = new TextEncoder();
+  function zip(files) {
+    const parts = [], central = []; let off = 0;
+    for (const f of files) {
+      const name = enc.encode(f.name), data = enc.encode(f.data), crc = crc32(data);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);
+      h.setUint16(12, 0x21, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+      c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+      central.push(new Uint8Array(c.buffer), name);
+      off += 30 + name.length + data.length;
+    }
+    let csize = 0; for (const p of central) csize += p.length;
+    const e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+    const all = [...parts, ...central, new Uint8Array(e.buffer)];
+    let len = 0; for (const p of all) len += p.length;
+    const out = new Uint8Array(len); let o = 0; for (const p of all) { out.set(p, o); o += p.length; }
+    return out;
+  }
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const colName = (i) => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+
+  // Formats of the original sheet (fonts, borders, fills, alignment, number formats) and, for each kind of row,
+  // the format of every column B..AJ, read from the original file: r3/r4/r5 header, data, last (row above TOTALE),
+  // sep1 (yellow gray row), sep2 (cyan gray row), total, blank, sig ("Il capo sezione").
+  const TPL = {"xfs":{"15":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":false},"fmt":"General","border":{"l":null,"r":null,"t":null,"b":null},"fill":null,"h":null,"v":"bottom","rot":0},"42":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":false},"fmt":"General","border":{"l":null,"r":null,"t":null,"b":null},"fill":null,"h":"center","v":"bottom","rot":0},"113":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":false},"fmt":"General","border":{"l":null,"r":null,"t":null,"b":null},"fill":null,"h":"left","v":"bottom","rot":0},"116":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":false},"fmt":"ddd","border":{"l":"medium","r":"thin","t":"medium","b":null},"fill":null,"h":"center","v":"center","rot":255},"117":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":false},"fmt":"ddd","border":{"l":"thin","r":"thin","t":"medium","b":null},"fill":null,"h":"center","v":"center","rot":255},"118":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":false},"fmt":"d","border":{"l":"thin","r":"thin","t":"thin","b":null},"fill":null,"h":"center","v":"center","rot":0},"119":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":false},"fmt":"General","border":{"l":"thin","r":"thin","t":null,"b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"120":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":null,"t":"thin","b":"thin"},"fill":null,"h":"center","v":"center","rot":0},"121":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"thin","r":"thin","t":"thin","b":"thin"},"fill":null,"h":"center","v":"center","rot":0},"122":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":null,"t":"thin","b":"thin"},"fill":null,"h":"center","v":"center","rot":0},"123":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":"thin","t":"thin","b":"thin"},"fill":null,"h":"center","v":"center","rot":0},"124":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"thin","r":"thin","t":"thin","b":null},"fill":null,"h":"center","v":"center","rot":0},"147":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":false},"fmt":"ddd","border":{"l":"thin","r":null,"t":"medium","b":null},"fill":null,"h":"center","v":"center","rot":255},"148":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":false},"fmt":"d","border":{"l":"thin","r":null,"t":"thin","b":null},"fill":null,"h":"center","v":"center","rot":0},"149":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":"medium","t":null,"b":"thin"},"fill":null,"h":"center","v":"center","rot":0},"150":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":true},"fmt":"General","border":{"l":null,"r":null,"t":null,"b":null},"fill":null,"h":"center","v":"bottom","rot":0},"152":{"font":{"name":"Tahoma","sz":16.0,"b":false,"i":true},"fmt":"General","border":{"l":null,"r":null,"t":null,"b":null},"fill":null,"h":"center","v":"bottom","rot":0},"154":{"font":{"name":"Tahoma","sz":16.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":"medium","t":"thin","b":"thin"},"fill":null,"h":null,"v":"bottom","rot":0},"156":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":false},"fmt":"d","border":{"l":null,"r":"thin","t":"thin","b":null},"fill":null,"h":"center","v":"center","rot":0},"157":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":false},"fmt":"General","border":{"l":null,"r":"thin","t":null,"b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"158":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":"thin","r":"thin","t":null,"b":"thin"},"fill":null,"h":"left","v":"center","rot":0},"159":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":"medium","t":"medium","b":null},"fill":null,"h":"center","v":"center","rot":0},"160":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":null,"t":"thin","b":null},"fill":null,"h":"center","v":"center","rot":0},"161":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":"thin","t":"thin","b":null},"fill":null,"h":"center","v":"center","rot":0},"162":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":null,"t":"medium","b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"163":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"thin","r":"thin","t":"medium","b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"164":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":"thin","t":"medium","b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"165":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":"medium","t":null,"b":null},"fill":null,"h":"center","v":"center","rot":0},"166":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":null,"t":"medium","b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"167":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":null,"t":"medium","b":"medium"},"fill":null,"h":"left","v":"center","rot":0},"168":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":"medium","t":"medium","b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"170":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":null,"t":"thin","b":null},"fill":null,"h":"center","v":"center","rot":0},"171":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":null,"t":"medium","b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"174":{"font":{"name":"Tahoma","sz":16.0,"b":true,"i":false},"fmt":"General","border":{"l":"thin","r":"medium","t":"thin","b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"175":{"font":{"name":"Tahoma","sz":16.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":"medium","t":"medium","b":"medium"},"fill":null,"h":null,"v":"bottom","rot":0},"176":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"thin","r":"thin","t":null,"b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"177":{"font":{"name":"Tahoma","sz":10.0,"b":false,"i":false},"fmt":"General","border":{"l":"thin","r":"medium","t":null,"b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"178":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":null,"t":"thin","b":"thin"},"fill":"FFFF00","h":"center","v":"center","rot":0},"179":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":"thin","r":"thin","t":null,"b":"thin"},"fill":"FFFF00","h":"left","v":"center","rot":0},"180":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":"medium","t":null,"b":"thin"},"fill":"FFFF00","h":"center","v":"center","rot":0},"181":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":null,"t":"thin","b":"thin"},"fill":"FFFF00","h":"center","v":"center","rot":0},"182":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"thin","r":"thin","t":"thin","b":"thin"},"fill":"FFFF00","h":"center","v":"center","rot":0},"183":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":"thin","t":"thin","b":"thin"},"fill":"FFFF00","h":"center","v":"center","rot":0},"184":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":null,"t":"thin","b":"thin"},"fill":"CCFFFF","h":"center","v":"center","rot":0},"185":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":"thin","r":"thin","t":null,"b":"thin"},"fill":"CCFFFF","h":"left","v":"center","rot":0},"186":{"font":{"name":"Tahoma","sz":11.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":"medium","t":null,"b":"thin"},"fill":"CCFFFF","h":"center","v":"center","rot":0},"187":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":null,"t":"thin","b":"thin"},"fill":"CCFFFF","h":"center","v":"center","rot":0},"188":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"thin","r":"thin","t":"thin","b":"thin"},"fill":"CCFFFF","h":"center","v":"center","rot":0},"189":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":null,"r":"thin","t":"thin","b":"thin"},"fill":"CCFFFF","h":"center","v":"center","rot":0},"190":{"font":{"name":"Tahoma","sz":16.0,"b":true,"i":false},"fmt":"General","border":{"l":"thin","r":null,"t":null,"b":"thin"},"fill":"CCFFFF","h":"center","v":"center","rot":0},"210":{"font":{"name":"Tahoma","sz":26.0,"b":false,"i":false},"fmt":"General","border":{"l":"medium","r":null,"t":"medium","b":"medium"},"fill":"CCFFFF","h":"center","v":"center","rot":0},"211":{"font":{"name":"Tahoma","sz":26.0,"b":false,"i":false},"fmt":"General","border":{"l":null,"r":null,"t":"medium","b":"medium"},"fill":"CCFFFF","h":"center","v":"center","rot":0},"212":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":"medium","t":"medium","b":null},"fill":null,"h":null,"v":"center","rot":255},"213":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":"medium","t":null,"b":null},"fill":null,"h":null,"v":"center","rot":255},"214":{"font":{"name":"Tahoma","sz":10.0,"b":true,"i":false},"fmt":"General","border":{"l":"medium","r":"medium","t":null,"b":"thin"},"fill":null,"h":null,"v":"center","rot":255},"216":{"font":{"name":"Tahoma","sz":26.0,"b":false,"i":false},"fmt":"\"TURNO\"\\ @","border":{"l":"medium","r":null,"t":"medium","b":null},"fill":null,"h":"center","v":"center","rot":0},"217":{"font":{"name":"Tahoma","sz":26.0,"b":false,"i":false},"fmt":"\"TURNO\"\\ @","border":{"l":null,"r":null,"t":"medium","b":null},"fill":null,"h":"center","v":"center","rot":0},"218":{"font":{"name":"Tahoma","sz":26.0,"b":false,"i":false},"fmt":"\"TURNO\"\\ @","border":{"l":null,"r":"medium","t":"medium","b":null},"fill":null,"h":"center","v":"center","rot":0},"219":{"font":{"name":"Tahoma","sz":26.0,"b":false,"i":false},"fmt":"\"TURNO\"\\ @","border":{"l":"medium","r":null,"t":null,"b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"220":{"font":{"name":"Tahoma","sz":26.0,"b":false,"i":false},"fmt":"\"TURNO\"\\ @","border":{"l":null,"r":null,"t":null,"b":"medium"},"fill":null,"h":"center","v":"center","rot":0},"221":{"font":{"name":"Tahoma","sz":26.0,"b":false,"i":false},"fmt":"\"TURNO\"\\ @","border":{"l":null,"r":"medium","t":null,"b":"medium"},"fill":null,"h":"center","v":"center","rot":0}},"pat":{"r3":[210,211,159,116,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,117,147,212],"r4":[216,217,218,156,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,148,213],"r5":[219,220,221,157,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,177,214],"data":[120,158,149,122,121,123,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,123,121,121,154],"last":[120,158,165,160,124,161,124,124,124,124,124,124,124,124,124,124,124,124,124,124,124,124,124,124,124,124,124,124,124,124,124,161,170,174,154],"sep1":[178,179,180,181,182,183,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,183,182,182,154],"sep2":[184,185,186,187,188,189,188,188,188,188,188,188,188,188,188,188,188,188,188,188,188,188,188,188,188,188,188,188,188,188,188,189,188,190,154],"total":[166,167,168,162,163,164,163,163,163,163,163,163,163,163,163,163,163,163,163,163,163,163,163,163,163,163,163,163,163,163,163,164,171,176,175],"blank":[42,113,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,15],"blank2":[42,113,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,150,42,42,42,42,42,42,42,42,42,42,42,42,15],"sig":[42,113,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,42,150,152,150,150,42,150,150,42,42,42,42,42,15]},"heights":{"r3":53.25,"r4":24.75,"r5":24.75,"data":24.95,"last":24.95,"sep1":11.25,"sep2":13.5,"total":24.95,"blank":12.75,"blank2":12.75,"sig":19.5},"top":[46.5,28.5]};
+  const MONTHS = ["GENNAIO", "FEBBRAIO", "MARZO", "APRILE", "MAGGIO", "GIUGNO", "LUGLIO", "AGOSTO", "SETTEMBRE", "OTTOBRE", "NOVEMBRE", "DICEMBRE"];
+  // holidays listed in the original sheet (rows 97-108, used by its gray shading of the header)
+  const HOLIDAYS = [[1, 1], [1, 6], [4, 25], [5, 1], [6, 2], [8, 15], [11, 1], [12, 4], [12, 25], [12, 26]];
+
+  function Styles() {
+    const fonts = [], fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'], borders = [], xfs = [], numFmts = [];
+    const idx = (arr, x) => { let i = arr.indexOf(x); if (i < 0) { arr.push(x); i = arr.length - 1; } return i; };
+    const font = (f) => idx(fonts, `<font>${f.b ? '<b/>' : ''}${f.i ? '<i/>' : ''}<sz val="${f.sz}"/><name val="${f.name}"/><family val="2"/></font>`);
+    const fill = (rgb) => rgb ? idx(fills, `<fill><patternFill patternType="solid"><fgColor rgb="FF${rgb}"/><bgColor indexed="64"/></patternFill></fill>`) : 0;
+    const side = (n, s) => s ? `<${n} style="${s}"><color indexed="64"/></${n}>` : `<${n}/>`;
+    const border = (b) => idx(borders, `<border>${side('left', b.l)}${side('right', b.r)}${side('top', b.t)}${side('bottom', b.b)}<diagonal/></border>`);
+    const fmt = (code) => { if (!code || code === 'General') return 0; if (code === 'ddd') code = '[$-410]ddd'; if (code === 'dd/mm/yyyy') return 14; let i = numFmts.indexOf(code); if (i < 0) { numFmts.push(code); i = numFmts.length - 1; } return 164 + i; };
+    font({ name: 'Tahoma', sz: 10 }); border({});
+    xfs.push('<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>');
+    const cache = new Map();
+    const xf = (id) => {
+      if (cache.has(id)) return cache.get(id);
+      const d = TPL.xfs[id];
+      const al = `<alignment${d.h ? ` horizontal="${d.h}"` : ''} vertical="${d.v}"${d.rot ? ` textRotation="${d.rot}"` : ''}/>`;
+      const n = idx(xfs, `<xf numFmtId="${fmt(d.fmt)}" fontId="${font(d.font)}" fillId="${fill(d.fill)}" borderId="${border(d.border)}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${al}</xf>`);
+      cache.set(id, n); return n;
+    };
+    const plain = (code) => idx(xfs, `<xf numFmtId="${fmt(code)}" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>`);
+    const dxf = (rgb) => `<dxf><fill><patternFill><bgColor rgb="FF${rgb}"/></patternFill></fill></dxf>`;
+    const xml = () => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${numFmts.length ? `<numFmts count="${numFmts.length}">${numFmts.map((c, i) => `<numFmt numFmtId="${164 + i}" formatCode="${esc(c)}"/>`).join('')}</numFmts>` : ''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="3">${dxf('DFDFDF')}${dxf('7F7F7F')}${dxf('C0C0C0')}</dxfs></styleSheet>`;
+    return { xf, plain, xml };
+  }
+
+  // sheet: {month, year, turno, days:[{n, wd3, dn, sunday, exists}] x31, rows:[{q, name, sep, marks:[bool x31]}], footer}
+  // The rows of the "Mensa" sheet, shared by the Excel file and the PDF:
+  // [{r, ht, kind, cells:[{c, xf, v, t}] | null}] with c = column index (1 = B), xf = format id of the original file,
+  // t = 'n' number, 'f' formula ({f, v}), anything else text.
+  const serial = (y, m, d) => Math.round((Date.UTC(y, m, d) - Date.UTC(1899, 11, 30)) / 864e5);
+  function layout(sheet) {
+    const mIdx = Math.max(0, MONTHS.indexOf(String(sheet.month).toUpperCase()));
+    const COLS = 35; // B..AJ (index 1..35); days E..AI = 4..34, TOTALE AJ = 35
+    // rows of the table: header (3-5), people with gray rows, at least the 19 people rows of the original, TOTALE
+    const body = [];
+    sheet.rows.forEach(r => { if (r.sep) body.push({ type: 'sep' }); body.push({ type: 'data', row: r }); });
+    let people = sheet.rows.length;
+    while (people < 19) { body.push({ type: 'data', row: { q: '', name: '', marks: [] } }); people++; }
+    while (body.length && body[body.length - 1].type === 'sep') body.pop();
+    const rows = [], first = 6;
+    let ri = first, sepCount = 0;
+    const C = (c, xf, v, t) => ({ c, xf, v, t });
+    rows.push({ r: 1, ht: TPL.top[0], kind: 'top', cells: null }, { r: 2, ht: TPL.top[1], kind: 'top', cells: null });
+    // header
+    const ser = sheet.days.map(d => d.exists ? serial(sheet.year, mIdx, d.n) : '');
+    const h3 = [], h4 = [], h5 = [];
+    for (let c = 1; c <= COLS; c++) {
+      const k = c - 1, dayI = c - 4;
+      const p3 = TPL.pat.r3[k], p4 = TPL.pat.r4[k], p5 = TPL.pat.r5[k];
+      if (c === 1) { h3.push(C(c, p3, sheet.month)); h4.push(C(c, p4, sheet.turno)); h5.push(C(c, p5)); }
+      else if (c === 3) { h3.push(C(c, p3, String(sheet.year))); h4.push(C(c, p4)); h5.push(C(c, p5)); }
+      else if (dayI >= 0 && dayI < 31) { const d = sheet.days[dayI]; h3.push(C(c, p3, ser[dayI], 'n')); h4.push(C(c, p4, ser[dayI], 'n')); h5.push(C(c, p5, d.exists ? d.dn : '')); }
+      else if (c === 35) { h3.push(C(c, p3, 'TOTALE')); h4.push(C(c, p4)); h5.push(C(c, p5)); }
+      else { h3.push(C(c, p3)); h4.push(C(c, p4)); h5.push(C(c, p5)); }
+    }
+    rows.push({ r: 3, ht: TPL.heights.r3, kind: 'r3', cells: h3 }, { r: 4, ht: TPL.heights.r4, kind: 'r4', cells: h4 }, { r: 5, ht: TPL.heights.r5, kind: 'r5', cells: h5 });
+    // people and gray rows
+    let total = 0;
+    body.forEach((b, i) => {
+      const isLast = i === body.length - 1;
+      if (b.type === 'sep') {
+        const kind = sepCount++ === 0 ? 'sep1' : 'sep2', x = [];
+        for (let c = 1; c <= COLS; c++) x.push(C(c, TPL.pat[kind][c - 1]));
+        rows.push({ r: ri, ht: TPL.heights[kind], kind, cells: x }); ri++; return;
+      }
+      const kind = isLast ? 'last' : 'data', P = TPL.pat[kind], r = b.row, x = [];
+      let n = 0;
+      for (let c = 1; c <= COLS; c++) {
+        const dayI = c - 4;
+        if (c === 1) x.push(C(c, P[0], r.q || ''));
+        else if (c === 2) x.push(C(c, P[1], (r.name || '').toUpperCase()));
+        else if (dayI >= 0 && dayI < 31) { const on = !!(sheet.days[dayI].exists && r.marks[dayI]); if (on) n++; x.push(C(c, P[c - 1], on ? 'X' : '')); }
+        else if (c === 35) x.push(C(c, P[c - 1], { f: `COUNTIF(E${ri}:AI${ri},"X")`, v: n }, 'f'));
+        else x.push(C(c, P[c - 1]));
+      }
+      total += n; rows.push({ r: ri, ht: TPL.heights[kind], kind, cells: x }); ri++;
+    });
+    const last = ri - 1, T = ri, xt = [];
+    for (let c = 1; c <= COLS; c++) {
+      const P = TPL.pat.total;
+      if (c === 2) xt.push(C(c, P[1], 'TOTALE'));
+      else if (c === 35) xt.push(C(c, P[34], { f: `SUM(AJ${first}:AJ${last})`, v: total }, 'f'));
+      else xt.push(C(c, P[c - 1]));
+    }
+    rows.push({ r: T, ht: TPL.heights.total, kind: 'total', cells: xt });
+    // two empty rows, then "Il capo sezione" (in the original at Y33, here included in the printed area)
+    for (const [k, rr] of [['blank', T + 1], ['blank2', T + 2]]) { const x = []; for (let c = 1; c <= COLS; c++) x.push(C(c, TPL.pat[k][c - 1])); rows.push({ r: rr, ht: TPL.heights[k], kind: k, cells: x }); }
+    const SG = T + 3, xs = [];
+    for (let c = 1; c <= COLS; c++) xs.push(C(c, TPL.pat.sig[c - 1], c === 24 ? 'Il capo sezione' : ''));
+    rows.push({ r: SG, ht: TPL.heights.sig, kind: 'sig', cells: xs });
+    const hol = HOLIDAYS.map(([m, d]) => serial(sheet.year, m - 1, d));
+    return { rows, first, last, T, SG, mIdx, ser, hol, total, COLS };
+  }
+
+  function build(sheet, extra) {
+    const S = Styles();
+    const Lx = layout(sheet), { T, SG } = Lx;
+    const out = [];
+    const cell = (c, r, xfId, v, kind) => {
+      const ref = colName(c) + r, st = S.xf(xfId);
+      if (v === undefined || v === null || v === '') return `<c r="${ref}" s="${st}"/>`;
+      if (kind === 'n') return `<c r="${ref}" s="${st}"><v>${v}</v></c>`;
+      if (kind === 'f') return `<c r="${ref}" s="${st}"><f>${esc(v.f)}</f><v>${v.v}</v></c>`;
+      return `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
+    };
+    for (const R of Lx.rows) out.push(`<row r="${R.r}" ht="${R.ht}" customHeight="1">${R.cells ? R.cells.map(k => cell(k.c, R.r, k.xf, k.v, k.t)).join('') : ''}</row>`);
+    // month list with the holidays, as in the original (rows 97-108, not printed)
+    const H0 = Math.max(97, SG + 3), dateSt = S.plain('dd/mm/yyyy');
+    const hol = Lx.hol;
+    MONTHS.forEach((mn, i) => {
+      const r = H0 + i, dd = new Date(sheet.year, i + 1, 0).getDate(), hv = hol[i] || '';
+      out.push(`<row r="${r}"><c r="B${r}" t="inlineStr"><is><t>${mn}</t></is></c><c r="C${r}"><v>${dd}</v></c>${hv ? `<c r="D${r}" s="${dateSt}"><v>${hv}</v></c>` : ''}</row>`);
+    });
+    const hl = `$D$${H0}:$D$${H0 + 11}`;
+    const holidayTest = hol.map((_, i) => `E$3=$D$${H0 + i}`).join(',');
+    const cf = `<conditionalFormatting sqref="E3:AI5"><cfRule type="expression" dxfId="0" priority="3"><formula>IF(OR(WEEKDAY(E$3)=1,${holidayTest}),1,0)</formula></cfRule></conditionalFormatting>` +
+      `<conditionalFormatting sqref="AG3:AI5"><cfRule type="expression" dxfId="1" priority="4"><formula>IF(AG$3="",1,0)</formula></cfRule></conditionalFormatting>` +
+      `<conditionalFormatting sqref="E6:AI${T}"><cfRule type="expression" dxfId="1" priority="1"><formula>IF(E$3="",1,0)</formula></cfRule><cfRule type="expression" dxfId="2" priority="2"><formula>IF(E6="//",1,0)</formula></cfRule></conditionalFormatting>`;
+    void hl;
+    const cols = `<cols><col min="1" max="1" width="9.140625" customWidth="1"/><col min="2" max="2" width="7.5703125" customWidth="1"/><col min="3" max="3" width="31" customWidth="1"/><col min="4" max="4" width="6.28515625" customWidth="1"/><col min="5" max="35" width="3.85546875" customWidth="1"/><col min="36" max="36" width="10.140625" customWidth="1"/><col min="37" max="37" width="12.5703125" customWidth="1"/><col min="38" max="38" width="8.28515625" customWidth="1"/></cols>`;
+    const merges = ['B3:C3', 'B4:D5', 'AJ3:AJ5'];
+    const footer = esc(sheet.footer || ''); // right side of the page footer, from the app settings
+    const ws = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="B1:AJ${H0 + 11}"/>
+<sheetViews><sheetView tabSelected="1" zoomScale="100" workbookViewId="0"><selection activeCell="E6" sqref="E6"/></sheetView></sheetViews>
+<sheetFormatPr defaultRowHeight="12.75"/>${cols}
+<sheetData>${out.join('')}</sheetData>
+<mergeCells count="${merges.length}">${merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>
+${cf}
+<printOptions horizontalCentered="1"/>
+<pageMargins left="0.196527777777778" right="0" top="0.551388888888889" bottom="0.279861111111111" header="0.511811023622047" footer="0.159722222222222"/>
+<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1" horizontalDpi="300" verticalDpi="300"/>
+<headerFooter><oddFooter>&amp;L&amp;8&amp;D&amp;R&amp;8${footer}</oddFooter></headerFooter>
+</worksheet>`;
+    const files = [
+      { name: '[Content_Types].xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>` },
+      { name: '_rels/.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+      { name: 'xl/workbook.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Mensa" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">Mensa!$B$3:$AJ$${SG}</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+      { name: 'xl/_rels/workbook.xml.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+      { name: 'xl/styles.xml', data: S.xml() },
+      { name: 'xl/worksheets/sheet1.xml', data: ws },
+    ];
+    if (extra && extra.appData) {
+      // the app's memory (people, settings, this sheet) travels inside the file, so reopening it restores everything
+      const ct = files[0], rels = files[3];
+      ct.data = ct.data.replace('</Types>', '<Override PartName="/customXml/item1.xml" ContentType="application/xml"/></Types>');
+      rels.data = rels.data.replace('</Relationships>', '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml" Target="../customXml/item1.xml"/></Relationships>');
+      files.push({ name: 'customXml/item1.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<mensaApp xmlns="urn:turnario-mensa:app">${esc(extra.appData)}</mensaApp>` });
+    }
+    return zip(files);
+  }
+  return { build, layout, TPL, MONTHS };
+})();
+
+
+</script>
+<script>
+// ===== PDF writer (no library): the "Mensa" sheet drawn as an A4 landscape page, same layout as the Excel file =====
+const Pdf = (() => {
+  // Helvetica widths (1/1000 em) for WinAnsi codes 32..255: regular and bold (italic shares them)
+  const WR = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500], WB = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556];
+  const CP = { 0x20AC: 0x80, 0x201A: 0x82, 0x0192: 0x83, 0x201E: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87, 0x02C6: 0x88, 0x2030: 0x89, 0x0160: 0x8A, 0x2039: 0x8B, 0x0152: 0x8C, 0x017D: 0x8E, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x02DC: 0x98, 0x2122: 0x99, 0x0161: 0x9A, 0x203A: 0x9B, 0x0153: 0x9C, 0x017E: 0x9E, 0x0178: 0x9F };
+  const code = (ch) => { const u = ch.codePointAt(0); if (u < 128 || (u >= 160 && u < 256)) return u; return CP[u] || 63; };
+  const width = (s, bold, size) => { const W = bold ? WB : WR; let w = 0; for (const ch of s) { const c = code(ch); w += c >= 32 ? W[c - 32] : 500; } return w / 1000 * size; };
+  const lit = (s) => { let o = '('; for (const ch of s) { const c = code(ch); if (c === 40 || c === 41 || c === 92) o += '\\' + String.fromCharCode(c); else o += String.fromCharCode(c); } return o + ')'; };
+  const WD3 = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+  const num = (v) => (Math.round(v * 100) / 100).toString();
+  const rgb = (hex) => [0, 2, 4].map(i => num(parseInt(hex.slice(i, i + 2), 16) / 255)).join(' ');
+  // column widths as Excel draws them (Tahoma 10: 7 px per character unit), in points
+  const colPx = (w) => Math.trunc(((256 * w + Math.trunc(128 / 7)) / 256) * 7);
+  const COLW = [7.5703125, 31, 6.28515625].concat(Array(31).fill(3.85546875), [10.140625]).map(w => colPx(w) * 0.75);
+
+  // sheet: same object as Xlsx.build; opts: {date: "dd/mm/yyyy"}
+  function build(sheet, opts) {
+    const Lx = Xlsx.layout(sheet), TPL = Xlsx.TPL;
+    const rows = Lx.rows.filter(R => R.r >= 3 && R.r <= Lx.SG); // printed area B3:AJ(sig)
+    const PW = 841.89, PH = 595.28, M = 22, FOOT = 26;
+    const tw = COLW.reduce((a, b) => a + b, 0), th = rows.reduce((a, R) => a + R.ht, 0);
+    const k = Math.min((PW - 2 * M) / tw, (PH - M - FOOT) / th, 1.5);
+    const x0 = (PW - tw * k) / 2, y0 = M; // top-left, y measured downwards
+    const colX = [x0]; COLW.forEach(w => colX.push(colX[colX.length - 1] + w * k));
+    const rowY = {}; let y = y0; rows.forEach(R => { rowY[R.r] = y; y += R.ht * k; });
+    const bottomOf = (r) => rowY[r] + rows.find(R => R.r === r).ht * k;
+    const holidays = new Set(Lx.hol);
+    const dayCol = (c) => c - 4; // 0..30 for E..AI
+    const merges = [{ c1: 1, r1: 3, c2: 2, r2: 3 }, { c1: 1, r1: 4, c2: 3, r2: 5 }, { c1: 35, r1: 3, c2: 35, r2: 5 }];
+    const mergeOf = (c, r) => merges.find(m => c >= m.c1 && c <= m.c2 && r >= m.r1 && r <= m.r2);
+    const fills = [], lines = [], texts = [];
+    const PY = (yd) => num(PH - yd); // PDF y grows upwards
+    for (const R of rows) {
+      if (!R.cells) continue;
+      const head = R.r >= 3 && R.r <= 5, body = R.r >= Lx.first && R.r <= Lx.T;
+      for (const cl of R.cells) {
+        const xf = TPL.xfs[cl.xf], cx = colX[cl.c - 1], cw = colX[cl.c] - cx, cy = rowY[R.r], ch = R.ht * k;
+        // fill: format of the cell, then the original's conditional grays
+        let fill = xf.fill;
+        const di = dayCol(cl.c);
+        if (di >= 0 && di < 31) {
+          const d = sheet.days[di], s = Lx.ser[di];
+          if ((head || body) && !d.exists) fill = '7F7F7F';
+          else if (head && (d.sunday || holidays.has(s))) fill = 'DFDFDF';
+        }
+        if (fill) fills.push(`${rgb(fill)} rg ${num(cx)} ${PY(cy + ch)} ${num(cw)} ${num(ch)} re f`);
+        // borders
+        const b = xf.border, wl = (s) => s === 'medium' ? 1.5 : s === 'thick' ? 2.2 : 0.55;
+        if (b.t) lines.push([wl(b.t), cx, cy, cx + cw, cy]);
+        if (b.b) lines.push([wl(b.b), cx, cy + ch, cx + cw, cy + ch]);
+        if (b.l) lines.push([wl(b.l), cx, cy, cx, cy + ch]);
+        if (b.r) lines.push([wl(b.r), cx + cw, cy, cx + cw, cy + ch]);
+        // text
+        let v = cl.v;
+        if (v === undefined || v === null || v === '') continue;
+        if (cl.t === 'f') v = v.v;
+        let s;
+        if (cl.t === 'n' && xf.fmt === 'ddd') { const dt = new Date(Date.UTC(1899, 11, 30) + v * 864e5); s = WD3[dt.getUTCDay()]; }
+        else if (cl.t === 'n' && xf.fmt === 'd') { s = String(new Date(Date.UTC(1899, 11, 30) + v * 864e5).getUTCDate()); }
+        else if (/TURNO/.test(xf.fmt)) s = 'TURNO ' + v;
+        else s = String(v);
+        const m = mergeOf(cl.c, R.r);
+        let bx = cx, bw = cw, by = cy, bh = ch;
+        if (m) { bx = colX[m.c1 - 1]; bw = colX[m.c2] - bx; by = rowY[m.r1]; bh = bottomOf(m.r2) - by; }
+        texts.push({ s, xf, num: cl.t === 'n' || cl.t === 'f', bx, by, bw, bh });
+      }
+    }
+    // text drawing
+    const out = [];
+    out.push('q', ...fills, 'Q');
+    out.push('0 0 0 RG 1 J');
+    let lw = -1;
+    for (const [w, xa, ya, xb, yb] of lines) { if (w !== lw) { out.push(`${num(w)} w`); lw = w; } out.push(`${num(xa)} ${PY(ya)} m ${num(xb)} ${PY(yb)} l S`); }
+    out.push('0 0 0 rg');
+    const fontOf = (f) => f.b && f.i ? 'F4' : f.b ? 'F2' : f.i ? 'F3' : 'F1';
+    const pad = 2 * k;
+    for (const t of texts) {
+      const f = t.xf.font, size = f.sz * k, bold = f.b, F = fontOf(f);
+      if (t.xf.rot === 255) { // letters stacked one under the other
+        const step = size * 1.08, n = [...t.s].length, top = t.by + (t.bh - step * n) / 2;
+        [...t.s].forEach((ch, i) => {
+          const w = width(ch, bold, size), xx = t.bx + (t.bw - w) / 2, yy = top + step * i + size * 0.8;
+          out.push(`BT /${F} ${num(size)} Tf ${num(xx)} ${PY(yy)} Td ${lit(ch)} Tj ET`);
+        });
+        continue;
+      }
+      const w = width(t.s, bold, size);
+      const h = t.xf.h || (t.num ? 'right' : 'left');
+      const xx = h === 'center' ? t.bx + (t.bw - w) / 2 : h === 'right' ? t.bx + t.bw - pad - w : t.bx + pad;
+      const cap = size * 0.72;
+      const yy = t.xf.v === 'top' ? t.by + pad + cap : t.xf.v === 'bottom' ? t.by + t.bh - pad - size * 0.08 : t.by + (t.bh + cap) / 2;
+      out.push(`BT /${F} ${num(size)} Tf ${num(xx)} ${PY(yy)} Td ${lit(t.s)} Tj ET`);
+    }
+    // footer as in the original: date on the left, file/sheet on the right
+    const fs = 8 * Math.min(k, 1), fy = PH - 12;
+    const date = (opts && opts.date) || '';
+    const right = sheet.footer || '';
+    if (date) out.push(`BT /F1 ${num(fs)} Tf ${num(M)} ${PY(fy)} Td ${lit(date)} Tj ET`);
+    if (right) out.push(`BT /F1 ${num(fs)} Tf ${num(PW - M - width(right, false, fs))} ${PY(fy)} Td ${lit(right)} Tj ET`);
+    const content = out.join('\n');
+    // assemble the PDF file
+    const objs = [];
+    objs.push('<< /Type /Catalog /Pages 2 0 R >>');
+    objs.push('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R /F4 8 0 R >> >> /Contents 4 0 R >>`);
+    objs.push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+    for (const n of ['Helvetica', 'Helvetica-Bold', 'Helvetica-Oblique', 'Helvetica-BoldOblique']) objs.push(`<< /Type /Font /Subtype /Type1 /BaseFont /${n} /Encoding /WinAnsiEncoding >>`);
+    const title = 'Mensa ' + sheet.month + ' ' + sheet.year + ' Turno ' + sheet.turno;
+    objs.push(`<< /Title ${lit(title)} /Producer (Turnario in Excel) >>`);
+    let pdf = '%PDF-1.4\n%âãÏÓ\n';
+    const offs = [];
+    objs.forEach((o, i) => { offs.push(pdf.length); pdf += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+    const xref = pdf.length;
+    pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+    pdf += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+    const bytes = new Uint8Array(pdf.length);
+    for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 255;
+    return bytes;
+  }
+  return { build };
+})();
+</script>
+<script>
+// ===== Excel reader (no library): reopens a "Mensa" sheet made by this app, also after it was edited in Excel =====
+const XlsxRead = (() => {
+  const MONTHS = ["GENNAIO", "FEBBRAIO", "MARZO", "APRILE", "MAGGIO", "GIUGNO", "LUGLIO", "AGOSTO", "SETTEMBRE", "OTTOBRE", "NOVEMBRE", "DICEMBRE"];
+  const dec = new TextDecoder();
+
+  function unzip(buf) {
+    const u8 = new Uint8Array(buf), dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    let e = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+    if (e < 0) throw { code: "notzip" };
+    const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+    const files = new Map();
+    for (let i = 0; i < n; i++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+      const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), loff = dv.getUint32(p + 42, true);
+      const name = dec.decode(u8.subarray(p + 46, p + 46 + nlen));
+      const start = loff + 30 + dv.getUint16(loff + 26, true) + dv.getUint16(loff + 28, true);
+      files.set(name, { method, data: u8.subarray(start, start + csize) });
+      p += 46 + nlen + xlen + clen;
+    }
+    return files;
+  }
+  async function inflate(data) {
+    if (typeof DecompressionStream === "undefined") throw { code: "oldbrowser" };
+    const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  async function text(files, name) {
+    const f = files.get(name.replace(/^\//, ""));
+    if (!f) return null;
+    if (f.method === 0) return dec.decode(f.data);
+    if (f.method === 8) return dec.decode(await inflate(f.data));
+    throw { code: "format" };
+  }
+  const xml = (s) => new DOMParser().parseFromString(s, "application/xml");
+  const kids = (el, tag) => [...el.getElementsByTagName("*")].filter(x => x.localName === tag);
+  const colNum = (ref) => { const m = /^([A-Z]+)/.exec(ref); let n = 0; for (const ch of m[1]) n = n * 26 + ch.charCodeAt(0) - 64; return n; };
+  const rowNum = (ref) => +(/(\d+)$/.exec(ref)[1]);
+  const serialToDate = (v) => new Date(Date.UTC(1899, 11, 30) + v * 864e5);
+
+  async function read(buf) {
+    const files = unzip(buf);
+    // workbook -> the "Mensa" sheet (or the first one)
+    const wb = xml(await text(files, "xl/workbook.xml"));
+    const sheets = kids(wb, "sheet");
+    const sh = sheets.find(s => (s.getAttribute("name") || "").toLowerCase() === "mensa") || sheets[0];
+    if (!sh) throw { code: "nosheet" };
+    const rid = sh.getAttribute("r:id") || sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+    const rels = xml(await text(files, "xl/_rels/workbook.xml.rels") || "<Relationships/>");
+    const rel = kids(rels, "Relationship").find(r => r.getAttribute("Id") === rid);
+    let target = rel ? rel.getAttribute("Target") : "worksheets/sheet1.xml";
+    target = target.startsWith("/") ? target.slice(1) : "xl/" + target.replace(/^\.\//, "");
+    const shared = [];
+    const ss = await text(files, "xl/sharedStrings.xml");
+    if (ss) for (const si of kids(xml(ss), "si")) shared.push(kids(si, "t").map(t => t.textContent).join(""));
+    const doc = xml(await text(files, target));
+    const cells = new Map(), heights = new Map();
+    for (const row of kids(doc, "row")) {
+      const r = +row.getAttribute("r");
+      if (row.getAttribute("ht")) heights.set(r, +row.getAttribute("ht"));
+      for (const c of kids(row, "c")) {
+        const ref = c.getAttribute("r"), t = c.getAttribute("t");
+        const v = kids(c, "v")[0], is = kids(c, "is")[0];
+        let val = null;
+        if (t === "s" && v) val = shared[+v.textContent] ?? "";
+        else if (t === "inlineStr" && is) val = kids(is, "t").map(x => x.textContent).join("");
+        else if ((t === "str" || t === "e") && v) val = v.textContent;
+        else if (v) val = +v.textContent;
+        if (val !== null && val !== "") cells.set(ref, val);
+      }
+    }
+    const get = (ref) => cells.get(ref);
+    const str = (ref) => { const v = get(ref); return v == null ? "" : String(v).trim(); };
+    // month, year, shift from the header (fall back on the date of day 1)
+    let month = MONTHS.indexOf(str("B3").toUpperCase()), year = parseInt(str("D3"), 10);
+    const d1 = typeof get("E3") === "number" ? serialToDate(get("E3")) : typeof get("E4") === "number" ? serialToDate(get("E4")) : null;
+    if (month < 0 && d1) month = d1.getUTCMonth();
+    if (!(year > 1999) && d1) year = d1.getUTCFullYear();
+    if (month < 0 || !(year > 1999)) throw { code: "notmensa" };
+    const turno = (str("B4").replace(/^TURNO\s*/i, "") || "B").toUpperCase().slice(0, 1);
+    // people rows: from row 6 to the TOTALE row; thin rows without a name are the gray separators
+    let T = 0;
+    for (let r = 6; r < 400; r++) if (str("C" + r).toUpperCase() === "TOTALE" || str("B" + r).toUpperCase() === "TOTALE") { T = r; break; }
+    if (!T) throw { code: "notmensa" };
+    const DAYCOLS = []; for (let i = 0; i < 31; i++) { let n = 5 + i, s = ""; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } DAYCOLS.push(s); }
+    const rows = []; let sepNext = false;
+    for (let r = 6; r < T; r++) {
+      const q = str("B" + r), name = str("C" + r).toUpperCase();
+      const marks = DAYCOLS.map(c => str(c + r).toUpperCase() === "X");
+      const ht = heights.get(r);
+      if (!q && !name && !marks.some(Boolean) && ht && ht < 16) { sepNext = true; continue; }
+      rows.push({ q, name, sep: sepNext, marks }); sepNext = false;
+    }
+    // the app's memory saved inside the file, if still there
+    let app = null;
+    try { const cx = await text(files, "customXml/item1.xml"); if (cx) { const root = xml(cx).documentElement; if (root && root.localName === "mensaApp") app = JSON.parse(root.textContent); } } catch (e) { app = null; }
+    return { month, year, turno, rows, app };
+  }
+  return { read };
+})();
+</script>
+<script>
+// ===== Memory: settings, people and the last sheet =====
+// Kept in three places, best first: the Claude account (when the page runs as a Claude artifact: every device,
+// never lost), the browser of this device (when the page has a stable address), and always inside every Excel
+// file the app creates (so reopening the last Excel restores everything, even where the browser forgets).
+const Store = (() => {
+  const P = "mensa.";
+  const cache = {};
+  let local = false, cloud = null, connecting = null;
+  try { const t = P + "_t"; localStorage.setItem(t, "1"); localStorage.removeItem(t); local = true; } catch (e) { local = false; }
+  if (local) {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(P) && k !== P + "_t") { try { cache[k.slice(P.length)] = JSON.parse(localStorage.getItem(k)); } catch (e) {} }
+      }
+    } catch (e) {}
+  }
+  const has = (k) => Object.prototype.hasOwnProperty.call(cache, k);
+  const get = (k, d) => (has(k) ? cache[k] : d);
+
+  // ---- cloud (Claude artifact database, private to each person) ----
+  const written = new Map(); // doc id -> last JSON written
+  let chain = Promise.resolve(), timer = null;
+  const dirty = new Set();
+  const personDoc = (id) => cloud.base.collection("people").doc(String(id).replace(/[^A-Za-z0-9_\-.~:@+]/g, "_"));
+  function settingsBody() {
+    const o = {};
+    for (const k of Object.keys(cache)) if (k !== "lib") o[k] = cache[k];
+    o.libIds = (cache.lib || []).map(e => e.id);
+    return o;
+  }
+  function flush() {
+    timer = null;
+    if (!cloud) return;
+    const keys = [...dirty]; dirty.clear();
+    chain = chain.then(async () => {
+      try {
+        if (keys.includes("lib")) {
+          const lib = cache.lib || [], ids = new Set(lib.map(e => e.id));
+          for (const e of lib) {
+            const j = JSON.stringify(e);
+            if (written.get("p:" + e.id) !== j) { await personDoc(e.id).set(JSON.parse(j)); written.set("p:" + e.id, j); }
+          }
+          for (const k of [...written.keys()]) if (k.startsWith("p:") && !ids.has(k.slice(2))) { await personDoc(k.slice(2)).delete(); written.delete(k); }
+        }
+        const sb = JSON.stringify(settingsBody());
+        if (written.get("settings") !== sb) { await cloud.base.set(JSON.parse(sb)); written.set("settings", sb); }
+      } catch (e) { /* a failed cloud write keeps the local copy; next change retries */ written.delete("settings"); }
+    });
+  }
+  function schedule(k) { if (!cloud) return; dirty.add(k); clearTimeout(timer); timer = setTimeout(flush, 600); }
+
+  function set(k, v) {
+    cache[k] = v;
+    if (local) { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) {} }
+    schedule(k);
+  }
+
+  // Connects to the Claude account when available. Resolves true when it loaded saved memory from there.
+  function connect() {
+    if (connecting) return connecting;
+    connecting = (async () => {
+      if (!(window.claude && typeof window.claude.use === "function")) return false;
+      try {
+        const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+        if (!db || !user) return false;
+        const uid = await user.id();
+        if (!uid) return false;
+        const base = db.doc("data/users/" + uid + "/app");
+        const snap = await base.get();
+        cloud = { db, base };
+        if (snap.exists) {
+          const d = snap.data() || {}, ids = Array.isArray(d.libIds) ? d.libIds : [];
+          const people = await base.collection("people").get();
+          const byId = new Map(people.docs.map(s => [s.data().id, s.data()]));
+          for (const k of Object.keys(d)) if (k !== "libIds") cache[k] = d[k];
+          cache.lib = ids.map(id => byId.get(id)).filter(Boolean).map(e => JSON.parse(JSON.stringify(e)));
+          for (const e of cache.lib) written.set("p:" + e.id, JSON.stringify(e));
+          written.set("settings", JSON.stringify(settingsBody()));
+          if (local) { for (const k of Object.keys(cache)) { try { localStorage.setItem(P + k, JSON.stringify(cache[k])); } catch (e) {} } }
+          return true;
+        }
+        // first time on this account: upload what this device already has
+        if (Object.keys(cache).length) { dirty.add("lib"); dirty.add("settings"); flush(); }
+        return false;
+      } catch (e) { cloud = null; return false; }
+    })();
+    return connecting;
+  }
+  const mode = () => (cloud ? "cloud" : local ? "local" : "none");
+  return { get, set, has, connect, mode };
+})();
+</script>
+<script>
+(() => {
+  const SAMPLE = "";
+  const MONTHS = ["GENNAIO", "FEBBRAIO", "MARZO", "APRILE", "MAGGIO", "GIUGNO", "LUGLIO", "AGOSTO", "SETTEMBRE", "OTTOBRE", "NOVEMBRE", "DICEMBRE"];
+  const WD3 = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+  const QUAL = ["", "C.R.", "C.S.", "V.C.", "V.E.", "V.P.", "V.D.", "A.V."];
+  const TURNO_OFFSET = { A: 3, B: 0, C: 1, D: 2 }; // Turno B: day shift on 30 June 2026, every 4 days
+  const DEFAULT_LIB = []; // public copy: no names inside the file
+  const DEFAULT_FOOTER = ""; // text on the right of the page footer ({anno} = year of the sheet)
+  const $ = (id) => document.getElementById(id);
+  const store = Store; // memory: Claude account, this browser, and inside every Excel file created
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const daysIn = (m, y) => new Date(y, m + 1, 0).getDate();
+  const tick = () => new Promise(r => setTimeout(r, 30));
+
+  function defaultLib() {
+    const lib = [], order = [];
+    DEFAULT_LIB.forEach((e, i) => { if (!e) { order.push(null); return; } const id = "p" + i; lib.push({ id, q: e[0], name: e[1], sep: !!e[2], sigs: [], last: i }); order.push(id); });
+    return { lib, order };
+  }
+  const now = new Date(), start = new Date(now.getFullYear(), now.getMonth() - (now.getDate() <= 7 ? 1 : 0), 1);
+  const d0 = defaultLib();
+  const S = {
+    month: start.getMonth(), year: start.getFullYear(),
+    turno: store.get("turno", "B"), sens: store.get("sens", 5), nameFrac: store.get("nameFrac", 0.42), footer: store.get("footer", DEFAULT_FOOTER),
+    lib: store.get("lib", null) || d0.lib, order: store.get("order", null) || d0.order,
+    canvas: null, img: null, quad: null, rows: 0, rowsAuto: true, result: null, overrides: new Map(),
+    assign: [], rowInfo: [], prev: "home", sessionNew: [],
+  };
+  const saveLib = () => store.set("lib", S.lib);
+  const byId = (id) => S.lib.find(e => e.id === id);
+
+  // ---------- screens ----------
+  function show(name) {
+    if (name !== "set") S.prev = name;
+    for (const s of ["home", "busy", "check", "fix", "done", "set"]) $("s-" + s).hidden = s !== name;
+    window.scrollTo(0, 0);
+  }
+  const busy = (t) => { $("busyText").textContent = t; show("busy"); };
+  function renderMonth() { $("mVal").textContent = MONTHS[S.month] + " " + S.year; $("brandText").textContent = "Mensa · Turno " + S.turno; }
+  $("mPrev").onclick = () => { S.month--; if (S.month < 0) { S.month = 11; S.year--; } renderMonth(); };
+  $("mNext").onclick = () => { S.month++; if (S.month > 11) { S.month = 0; S.year++; } renderMonth(); };
+  function homeError(t) { $("homeTip").classList.add("err"); $("homeTipText").textContent = t; }
+
+  // ---------- photo ----------
+  function loadImage(url) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; }); }
+  async function decode(file) {
+    if (window.createImageBitmap) { try { return await createImageBitmap(file); } catch (e) {} }
+    const url = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(file); });
+    return loadImage(url);
+  }
+  function toCanvas(im, maxSide) {
+    const W = im.naturalWidth || im.width, H = im.naturalHeight || im.height, k = Math.min(1, maxSide / Math.max(W, H));
+    const c = document.createElement("canvas"); c.width = Math.round(W * k); c.height = Math.round(H * k);
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return c;
+  }
+  function setSource(c) {
+    S.canvas = c;
+    const id = c.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, c.width, c.height);
+    S.img = { data: id.data, width: id.width, height: id.height, ch: 4 };
+  }
+  function rotateCanvas(src) {
+    const c = document.createElement("canvas"); c.width = src.height; c.height = src.width;
+    const x = c.getContext("2d"); x.translate(src.height, 0); x.rotate(Math.PI / 2); x.drawImage(src, 0, 0); return c;
+  }
+  async function usePhoto(getImage) {
+    busy("Apro la foto…"); await tick();
+    let im;
+    try { im = await getImage(); } catch (e) { im = null; }
+    if (!im || !(im.width || im.naturalWidth)) { show("home"); homeError("Non riesco ad aprire questa foto. Prova a scattarla di nuovo con il pulsante rosso."); return; }
+    setSource(toCanvas(im, 1800));
+    S.overrides.clear(); S.result = null; S.rowsAuto = true; S.sessionNew = [];
+    busy("Cerco la tabella…"); await tick();
+    let r = null;
+    try { r = Detect.run(S.img, daysIn(S.month, S.year)); } catch (e) { r = null; }
+    if (r && r.rows >= 2) {
+      let c = S.canvas; for (let i = 0; i < r.rotation / 90; i++) c = rotateCanvas(c);
+      if (c !== S.canvas) setSource(c);
+      S.quad = r.quad; S.rows = r.rows; S.rowsAuto = false;
+      await read();
+    } else {
+      S.quad = defaultQuad(); S.rows = 0; S.rowsAuto = true;
+      openFix(0, "Non ho trovato la tabella da solo: indicami i 4 angoli.");
+    }
+  }
+  function defaultQuad() {
+    const W = S.canvas.width, H = S.canvas.height;
+    return [[W * 0.32, H * 0.22], [W * 0.95, H * 0.22], [W * 0.95, H * 0.94], [W * 0.32, H * 0.94]];
+  }
+  function onFile(e) {
+    const f = e.target.files && e.target.files[0]; e.target.value = "";
+    if (f) usePhoto(() => decode(f));
+  }
+  $("fileCam").addEventListener("change", onFile);
+  $("fileGal").addEventListener("change", onFile);
+  document.addEventListener("dragover", (e) => e.preventDefault());
+  document.addEventListener("drop", (e) => { e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f && $("s-home").hidden === false) usePhoto(() => decode(f)); });
+  document.addEventListener("paste", (e) => { const it = [...(e.clipboardData ? e.clipboardData.items : [])].find(i => i.type.startsWith("image/")); if (it && !$("s-home").hidden) usePhoto(() => decode(it.getAsFile())); });
+
+  // ---------- reading ----------
+  async function read(keep) {
+    busy("Leggo le caselle…"); await tick();
+    const cols = daysIn(S.month, S.year);
+    const res = Core.analyze(S.img, S.quad, cols, S.rows, { contrast: 0.46 - S.sens * 0.03, ignoreRed: true });
+    res.auto = res.feats.map(row => row.map(f => Core.classify(f, 0.03)));
+    S.result = res; if (!keep) S.overrides.clear();
+    $("checkNote").hidden = true;
+    busy("Riconosco i nomi…"); await tick();
+    matchNames();
+    photo = null;
+    show("check");
+    requestAnimationFrame(renderCheck);
+  }
+
+  // ---------- names ----------
+  const b64 = { enc(u8) { let s = ""; for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); },
+    dec(str) { const s = atob(str), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; } };
+  function normalize(raw) {
+    const b = new Float32Array(raw.length); let m = 0; for (let k = 0; k < raw.length; k++) { b[k] = raw[k]; m += raw[k]; } m /= raw.length;
+    let n = 0; for (let k = 0; k < b.length; k++) { b[k] -= m; n += b[k] * b[k]; } n = Math.sqrt(n) || 1;
+    for (let k = 0; k < b.length; k++) b[k] /= n; return b;
+  }
+  const sigCache = new Map();
+  const libSigs = (e) => (e.sigs || []).map(s => { if (!sigCache.has(s)) sigCache.set(s, normalize(b64.dec(s))); return sigCache.get(s); });
+  function matchNames() {
+    const res = S.result, n = res.rows;
+    // a new reading of the same photo replaces the unnamed people created by the previous reading
+    if (S.sessionNew.length) { S.lib = S.lib.filter(e => !(e.isNew && !e.name && S.sessionNew.includes(e.id))); S.sessionNew = []; }
+    S.rowInfo = [];
+    for (let r = 0; r < n; r++) {
+      const s = Core.signature(S.img, res, r, S.nameFrac);
+      const raw = new Uint8Array(s.sig.length);
+      // keep the un-normalised ink for learning: rebuild from normalised values is lossy, so scale to 0..255
+      let mn = Infinity, mx = -Infinity; for (const v of s.sig) { if (v < mn) mn = v; if (v > mx) mx = v; }
+      for (let k = 0; k < raw.length; k++) raw[k] = Math.round((s.sig[k] - mn) / ((mx - mn) || 1) * 255);
+      S.rowInfo.push({ sig: s.sig, raw, empty: s.ink < 0.05, scores: new Map() });
+    }
+    const pairs = [];
+    S.rowInfo.forEach((ri, r) => {
+      if (ri.empty) return;
+      for (const e of S.lib) {
+        const sigs = libSigs(e); if (!sigs.length) continue;
+        let best = -1; for (const g of sigs) best = Math.max(best, Core.similarity(ri.sig, g));
+        ri.scores.set(e.id, best);
+        pairs.push({ r, id: e.id, s: best + (e.last === r ? 0.06 : 0), raw: best });
+      }
+    });
+    pairs.sort((a, b) => b.s - a.s);
+    S.assign = new Array(n).fill(null).map(() => ({ id: null, st: "chk" }));
+    const usedR = new Set(), usedE = new Set();
+    for (const p of pairs) {
+      if (usedR.has(p.r) || usedE.has(p.id) || p.s < 0.58) continue;
+      const others = [...S.rowInfo[p.r].scores.entries()].filter(([id]) => id !== p.id).map(([, v]) => v);
+      const second = others.length ? Math.max(...others) : 0;
+      const sameRow = byId(p.id) && byId(p.id).last === p.r;
+      S.assign[p.r] = { id: p.id, st: (p.raw >= 0.74 && p.raw - second >= 0.04) || (sameRow && p.raw >= 0.6 && p.raw >= second) ? "ok" : "chk" };
+      usedR.add(p.r); usedE.add(p.id);
+    }
+    S.assign.forEach((a, r) => { const e = a.id && byId(a.id); if (e && e.isNew) S.assign[r].st = "new"; });
+    S.rowInfo.forEach((ri, r) => {
+      if (ri.empty) { S.assign[r] = { id: null, st: "empty" }; return; }
+      if (usedR.has(r)) return;
+      // a saved name whose handwriting was never seen yet: put it where it was last time
+      // the person who was on this row last time, if the writing is at least roughly similar (photo blurred or crossed lines)
+      const prevHere = S.lib.find(e => e.last === r && !usedE.has(e.id) && (e.sigs || []).length && (ri.scores.get(e.id) || -1) >= 0.3);
+      if (prevHere) { S.assign[r] = { id: prevHere.id, st: prevHere.isNew ? "new" : "chk" }; usedR.add(r); usedE.add(prevHere.id); return; }
+      const unseen = S.lib.find(e => !(e.sigs || []).length && e.last === r && !usedE.has(e.id));
+      if (unseen) { S.assign[r] = { id: unseen.id, st: "chk" }; usedR.add(r); usedE.add(unseen.id); return; }
+      // a person never seen: saved automatically on this row, marked "new"
+      const e = { id: "n" + Date.now().toString(36) + "r" + r, q: "", name: "", sep: false, sigs: [b64.enc(ri.raw)], last: r, img: nameImage(r), isNew: true };
+      S.lib.push(e); S.sessionNew.push(e.id);
+      S.assign[r] = { id: e.id, st: "new" }; usedR.add(r); usedE.add(e.id);
+    });
+    saveLib();
+  }
+  // small picture of a row's name, kept with the person so it can be recognised in lists
+  function nameImage(r) {
+    if (!S.img || !S.result || !S.result.H) return "";
+    const res = S.result, W = 300, H = 40;
+    const buf = Core.sampleNameRow(S.img, res, r, S.nameFrac, W, H, 0.05);
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    c.getContext("2d").putImageData(new ImageData(buf, W, H), 0, 0);
+    try { return c.toDataURL("image/jpeg", 0.7); } catch (e) { return ""; }
+  }
+  function removeEntry(id) {
+    S.lib = S.lib.filter(x => x.id !== id);
+    S.assign.forEach((x, k) => { if (x.id === id) S.assign[k] = { id: null, st: "chk" }; });
+    saveLib();
+  }
+  function learn() {
+    S.assign.forEach((a, r) => {
+      const e = a.id && byId(a.id); if (!e) return;
+      e.last = r;
+      const ri = S.rowInfo[r]; if (!ri || ri.empty) return;
+      if (!e.img) e.img = nameImage(r);
+      const enc = b64.enc(ri.raw);
+      e.sigs = [enc].concat((e.sigs || []).filter(s => s !== enc)).slice(0, 4);
+    });
+    S.lib.forEach(e => { if (!S.assign.some(a => a.id === e.id) && e.last != null && e.last < S.assign.length) e.last = null; });
+    S.order = S.assign.map(a => a.id);
+    saveLib(); store.set("order", S.order);
+  }
+
+  // ---------- check view ----------
+  const L = { cw: 34, ch: 42, head: 40, tot: 46 };
+  let photo = null;
+  const stateOf = (r, c) => { const k = r + "," + c; return S.overrides.has(k) ? S.overrides.get(k) : S.result.auto[r][c]; };
+  const rowTotal = (r) => { let n = 0; for (let c = 0; c < S.result.cols; c++) if (stateOf(r, c) === 1) n++; return n; };
+  function buildPhoto() {
+    if (!S.img) { L.ch = 40; photo = null; return; } // sheet reopened from a file: no photo behind the cells
+    const res = S.result, q = S.quad, d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const gw = (d(q[0], q[1]) + d(q[3], q[2])) / 2, gh = (d(q[0], q[3]) + d(q[1], q[2])) / 2;
+    L.ch = Math.round(Math.max(34, Math.min(50, L.cw * (gh / res.rows) / (gw / res.cols))));
+    const sc = Math.min(1.5, window.devicePixelRatio || 1), cwp = Math.round(L.cw * sc), chp = Math.round(L.ch * sc);
+    const c = document.createElement("canvas"); c.width = cwp * res.cols; c.height = chp * res.rows;
+    const ctx = c.getContext("2d");
+    for (let r = 0; r < res.rows; r++) for (let k = 0; k < res.cols; k++) {
+      const [u0, u1, v0, v1] = res.cell(r, k), mu = (u1 - u0) * 0.06, mv = (v1 - v0) * 0.06;
+      const buf = Core.sampleRegion(S.img, res.H, u0 - mu, u1 + mu, v0 - mv, v1 + mv, cwp, chp);
+      ctx.putImageData(new ImageData(buf, cwp, chp), k * cwp, r * chp);
+    }
+    photo = c;
+  }
+  function drawThumb() {
+    $("thumb").hidden = !S.canvas;
+    if (!S.canvas) return;
+    const c = $("thumbC"), w = c.parentElement.clientWidth || 340, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const h = Math.round(w * S.canvas.height / S.canvas.width);
+    c.width = w * dpr; c.height = h * dpr; c.style.height = h + "px";
+    const x = c.getContext("2d"), k = c.width / S.canvas.width;
+    x.drawImage(S.canvas, 0, 0, c.width, c.height);
+    const res = S.result; if (!res) return;
+    const P = (u, v) => { const [a, b] = res.H(u, v); return [a * k, b * k]; };
+    x.strokeStyle = "#FF2A3D"; x.lineWidth = Math.max(1, dpr * 0.9); x.beginPath();
+    res.vx.forEach((line) => { line.forEach((u, j) => { const p = P(u, (res.hy[j][0] + res.hy[j + 1][0]) / 2); if (j === 0) { const t = P(u, res.hy[0][0]); x.moveTo(t[0], t[1]); } x.lineTo(p[0], p[1]); }); const b = P(line[line.length - 1], res.hy[res.rows][0]); x.lineTo(b[0], b[1]); });
+    res.hy.forEach((line) => { line.forEach((v, i) => { const p = P((res.vx[i][0] + res.vx[i + 1][0]) / 2, v); if (i === 0) { const t = P(res.vx[0][0], v); x.moveTo(t[0], t[1]); } x.lineTo(p[0], p[1]); }); const b = P(res.vx[res.cols][0], line[line.length - 1]); x.lineTo(b[0], b[1]); });
+    x.stroke();
+  }
+  function renderNames() {
+    const box = $("names"), res = S.result; box.innerHTML = "";
+    const hd = document.createElement("div"); hd.className = "hd"; hd.style.height = L.head + "px"; hd.textContent = "NOMI"; box.append(hd);
+    for (let r = 0; r < res.rows; r++) {
+      const a = S.assign[r], e = a.id && byId(a.id), b = document.createElement("button");
+      b.className = "nm " + (a.st === "empty" && !e ? "empty" : e && e.isNew ? "new" : a.st === "chk" ? "chk" : "ok") + (e && e.sep ? " sep" : "");
+      b.style.height = L.ch + "px";
+      const t = document.createElement("span"); t.className = "t";
+      const sm = document.createElement("small");
+      if (e && e.isNew) {
+        if (e.img) { const im = document.createElement("img"); im.src = e.img; im.alt = ""; b.append(im); }
+        t.textContent = "NUOVO"; sm.textContent = "scrivi il nome";
+      } else if (e) { t.textContent = e.name || "(senza nome)"; sm.textContent = (e.q || "") + (a.st === "chk" ? "  · controlla" : ""); }
+      else if (a.st === "empty") { t.textContent = "— vuota —"; sm.textContent = "riga " + (r + 1); }
+      else { t.textContent = "Scegli nome"; sm.textContent = "riga " + (r + 1); }
+      b.append(t, sm); b.setAttribute("aria-label", "Riga " + (r + 1) + ": " + t.textContent + ". Tocca per cambiare");
+      b.onclick = () => openSheet(r);
+      box.append(b);
+    }
+  }
+  function renderCheck() {
+    if (!S.result || $("s-check").hidden) return;
+    if (!photo && S.img) buildPhoto(); else if (!S.img) buildPhoto();
+    drawThumb(); renderNames();
+    const res = S.result, dpr = Math.min(2, window.devicePixelRatio || 1), gridW = res.cols * L.cw, W = gridW + L.tot, Hh = L.head + res.rows * L.ch;
+    const ink = css("--ink"), muted = css("--muted"), line = css("--line"), acc = css("--accent"), soft = css("--accent-soft"), amber = css("--amber"), surf = css("--surface"), sunk = css("--sunken");
+    const cd = $("daysC"); cd.width = W * dpr; cd.height = Hh * dpr; cd.style.width = W + "px"; cd.style.height = Hh + "px";
+    const x = cd.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.fillStyle = surf; x.fillRect(0, 0, W, Hh);
+    if (photo) x.drawImage(photo, 0, L.head, gridW, res.rows * L.ch);
+    x.fillStyle = sunk; x.fillRect(0, 0, W, L.head);
+    x.textAlign = "center"; x.textBaseline = "middle";
+    for (let c = 0; c < res.cols; c++) {
+      const cx = c * L.cw + L.cw / 2, wd = new Date(S.year, S.month, c + 1).getDay();
+      x.fillStyle = wd === 0 ? acc : ink; x.font = "700 15px " + css("--f-ui"); x.fillText(String(c + 1), cx, 14);
+      x.fillStyle = wd === 0 ? acc : muted; x.font = "400 11px " + css("--f-ui"); x.fillText(WD3[wd], cx, 30);
+    }
+    x.fillStyle = muted; x.font = "700 12px " + css("--f-ui"); x.fillText("TOT", gridW + L.tot / 2, L.head / 2);
+    x.strokeStyle = line; x.lineWidth = 1; x.beginPath();
+    for (let c = 0; c <= res.cols; c++) { const xx = Math.round(c * L.cw) + 0.5; x.moveTo(xx, 0); x.lineTo(xx, Hh); }
+    for (let r = 0; r <= res.rows; r++) { const y = Math.round(L.head + r * L.ch) + 0.5; x.moveTo(0, y); x.lineTo(W, y); }
+    x.stroke();
+    let total = 0, odd = 0;
+    for (let r = 0; r < res.rows; r++) {
+      const y = L.head + r * L.ch;
+      for (let c = 0; c < res.cols; c++) {
+        const s = stateOf(r, c), xx = c * L.cw;
+        if (s === 1) { total++; x.fillStyle = soft; x.fillRect(xx + 1, y + 1, L.cw - 2, L.ch - 2); x.strokeStyle = acc; x.lineWidth = 3; x.strokeRect(xx + 2.5, y + 2.5, L.cw - 5, L.ch - 5); }
+        else if (s === 2) { odd++; x.setLineDash([5, 4]); x.strokeStyle = amber; x.lineWidth = 3; x.strokeRect(xx + 3, y + 3, L.cw - 6, L.ch - 6); x.setLineDash([]); }
+      }
+      const t = rowTotal(r);
+      x.fillStyle = t ? ink : muted; x.font = (t ? "700 " : "400 ") + "18px " + css("--f-ui"); x.fillText(String(t), gridW + L.tot / 2, y + L.ch / 2);
+    }
+    x.strokeStyle = ink; x.lineWidth = 2; x.beginPath(); x.moveTo(gridW + 1, 0); x.lineTo(gridW + 1, Hh); x.stroke();
+    $("total").textContent = total;
+    const nw = S.assign.filter(a => { const e = a.id && byId(a.id); return e && e.isNew; }).length;
+    const chk = S.assign.filter(a => { const e = a.id && byId(a.id); return a.st === "chk" && !(e && e.isNew); }).length, parts = [];
+    if (nw) parts.push(nw === 1 ? "1 persona nuova: l'ho già salvata e messa nella sua riga, tocca NUOVO e scrivi il nome." : nw + " persone nuove: le ho già salvate e messe nelle loro righe, tocca NUOVO e scrivi i nomi.");
+    if (chk) parts.push(chk === 1 ? "1 nome è da controllare (giallo): toccalo e scegli quello giusto." : chk + " nomi sono da controllare (gialli): toccali e scegli quelli giusti.");
+    if (odd) parts.push(odd === 1 ? "1 casella ha un segno strano (SP, L, scritte) e non è contata." : odd + " caselle hanno segni strani (SP, L, scritte) e non sono contate. Toccale se erano presenze.");
+    $("warn").hidden = !parts.length; $("warn").textContent = parts.join(" ");
+  }
+  $("daysC").addEventListener("click", (e) => {
+    if (!S.result) return;
+    const r = $("daysC").getBoundingClientRect(), xx = e.clientX - r.left, y = e.clientY - r.top - L.head;
+    if (y < 0) return;
+    const c = Math.floor(xx / L.cw), row = Math.floor(y / L.ch);
+    if (c < 0 || c >= S.result.cols || row >= S.result.rows) return;
+    S.overrides.set(row + "," + c, stateOf(row, c) === 1 ? 0 : 1);
+    renderCheck();
+  });
+  const openFixFromCheck = () => openFix(0, null);
+  $("thumb").onclick = openFixFromCheck;
+  $("thumb").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFixFromCheck(); } };
+  $("restart").onclick = () => show("home");
+  $("undo").onclick = () => { S.overrides.clear(); renderCheck(); };
+
+  // ---------- name sheet ----------
+  let sheetRow = -1;
+  QUAL.forEach(q => { const o = document.createElement("option"); o.value = q; o.textContent = q || "—"; $("shQ").append(o); });
+  $("shQ").value = "V.P.";
+  function openSheet(r, must) {
+    sheetRow = r; const a = S.assign[r], ri = S.rowInfo[r];
+    const curE = a.id && byId(a.id), isNewRow = !!(curE && curE.isNew);
+    $("shMust").hidden = !must; $("shMust").textContent = must ? "Prima di creare il file: questa persona è nuova. Scrivi il suo nome qui sotto, oppure tocca il nome giusto nella lista." : "";
+    $("shNewTitle").textContent = isNewRow ? "Persona nuova: scrivi il nome" : "Nome nuovo";
+    $("shAdd").textContent = isNewRow ? "Salva il nome" : "Usa questo nome";
+    $("shTitle").textContent = "Riga " + (r + 1);
+    const cv = $("shCrop"), res = S.result;
+    cv.hidden = !S.img;
+    if (S.img) { const buf = Core.sampleNameRow(S.img, res, r, S.nameFrac, cv.width, cv.height, 0.08); cv.getContext("2d").putImageData(new ImageData(buf, cv.width, cv.height), 0, 0); }
+    const list = $("shChoices"); list.innerHTML = "";
+    const scored = S.lib.map(e => ({ e, s: ri && ri.scores.has(e.id) ? ri.scores.get(e.id) : -2 + (e.last === r ? 1 : 0) - Math.abs((e.last ?? 99) - r) * 0.01 }));
+    scored.sort((p, q) => q.s - p.s);
+    const blank = document.createElement("button"); blank.className = "choice blank" + (!a.id ? " on" : ""); blank.textContent = "Riga vuota (nessun nome)";
+    blank.onclick = () => { if (isNewRow) removeEntry(curE.id); S.assign[r] = { id: null, st: "empty" }; closeSheet(); };
+    scored.filter(({ e }) => !e.isNew || e.id === a.id).forEach(({ e, s }, i) => {
+      const b = document.createElement("button"); b.className = "choice" + (a.id === e.id ? " on" : "") + (i === 0 && s > 0.5 ? " best" : "");
+      const q = document.createElement("span"); q.className = "q"; q.textContent = e.q || "—";
+      const n = document.createElement("span"); n.textContent = e.isNew ? "NUOVO (senza nome)" : e.name;
+      b.append(q, n);
+      b.onclick = () => {
+        if (isNewRow && curE.id !== e.id) { // the "new" person is really this saved one: merge the handwriting, drop the duplicate
+          e.sigs = (curE.sigs || []).concat(e.sigs || []).slice(0, 4); if (!e.img) e.img = curE.img; removeEntry(curE.id);
+        }
+        S.assign.forEach((x, k) => { if (k !== r && x.id === e.id) S.assign[k] = { id: null, st: "chk" }; });
+        S.assign[r] = { id: e.id, st: e.isNew ? "new" : "ok" }; saveLib(); closeSheet();
+      };
+      list.append(b);
+    });
+    list.append(blank);
+    const cur = a.id && byId(a.id);
+    $("shSep").checked = !!(cur && cur.sep); $("shSep").disabled = !cur;
+    $("shName").value = isNewRow ? (curE.name || "") : "";
+    if (isNewRow && curE.q) $("shQ").value = curE.q;
+    $("veil").hidden = false; $("sheet").hidden = false; $("sheet").scrollTop = 0;
+    if (isNewRow) setTimeout(() => $("shName").focus(), 80);
+  }
+  function closeSheet() { $("veil").hidden = true; $("sheet").hidden = true; renderCheck(); }
+  $("shClose").onclick = closeSheet; $("veil").onclick = closeSheet;
+  $("shName").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("shAdd").click(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
+  $("shSep").onchange = () => { const a = S.assign[sheetRow], e = a && a.id && byId(a.id); if (e) { e.sep = $("shSep").checked; saveLib(); } };
+  $("shAdd").onclick = () => {
+    const name = $("shName").value.trim().toUpperCase(); if (!name) { $("shName").focus(); return; }
+    const a = S.assign[sheetRow], cur = a && a.id && byId(a.id);
+    if (cur && cur.isNew) { cur.name = name; cur.q = $("shQ").value; cur.isNew = false; saveLib(); S.assign[sheetRow] = { id: cur.id, st: "ok" }; closeSheet(); return; }
+    const ri = S.rowInfo[sheetRow];
+    const e = { id: "u" + Date.now().toString(36), q: $("shQ").value, name, sep: false, sigs: ri && !ri.empty ? [b64.enc(ri.raw)] : [], last: sheetRow, img: nameImage(sheetRow) };
+    S.lib.push(e); saveLib();
+    S.assign[sheetRow] = { id: e.id, st: "ok" }; closeSheet();
+  };
+
+  // ---------- fix corners ----------
+  const CORNER_TEXT = [
+    "Metti la croce sull'angolo <b>in alto a sinistra</b>: giorno 1, prima riga.",
+    "Ora l'angolo <b>in alto a destra</b>: ultimo giorno del mese, prima riga.",
+    "Ora l'angolo <b>in basso a destra</b>: ultimo giorno, ultima riga.",
+    "Infine l'angolo <b>in basso a sinistra</b>: giorno 1, ultima riga.",
+  ];
+  const V = { cx: 0, cy: 0, zoom: 1, step: 0, pts: [] };
+  const view = $("view"), vc = $("viewC");
+  function openFix(step, note) {
+    V.step = step; V.pts = S.quad.map(p => p.slice());
+    show("fix"); setFixStep(note);
+  }
+  function setFixStep(note) {
+    const i = V.step;
+    $("fixText").innerHTML = (note ? note + "<br>" : "") + CORNER_TEXT[i];
+    $("fixNext").textContent = i < 3 ? "Avanti" : "Fatto";
+    $("fixBack").textContent = i === 0 ? "Annulla" : "Indietro";
+    $("fixRot").hidden = i !== 0;
+    $("rVal").textContent = S.rowsAuto ? "righe auto" : S.rows + " righe";
+    const cx = [10, 64, 64, 10][i], cy = [10, 10, 46, 46][i];
+    $("cornerPic").innerHTML = '<rect x="10" y="10" width="54" height="36" fill="none" stroke="currentColor" stroke-width="2"/>' +
+      [19, 28, 37, 46, 55].map(x => `<line x1="${x}" y1="10" x2="${x}" y2="46" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>`).join("") +
+      [19, 28, 37].map(y => `<line x1="10" y1="${y}" x2="64" y2="${y}" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>`).join("") +
+      `<circle cx="${cx}" cy="${cy}" r="7" fill="#E5233A"/>`;
+    const p = V.pts[i];
+    V.cx = p[0]; V.cy = p[1];
+    const vw = view.clientWidth || 340;
+    V.zoom = Math.max(vw / S.canvas.width * 3.5, 0.6);
+    drawView();
+  }
+  function drawView() {
+    const w = view.clientWidth, h = view.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (vc.width !== Math.round(w * dpr) || vc.height !== Math.round(h * dpr)) { vc.width = Math.round(w * dpr); vc.height = Math.round(h * dpr); }
+    const x = vc.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0);
+    x.fillStyle = "#2A2F36"; x.fillRect(0, 0, vc.width, vc.height);
+    const z = V.zoom * dpr;
+    x.setTransform(z, 0, 0, z, vc.width / 2 - V.cx * z, vc.height / 2 - V.cy * z);
+    x.imageSmoothingQuality = "high"; x.drawImage(S.canvas, 0, 0);
+    // corners already placed
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    const toV = (p) => [vc.width / 2 + (p[0] - V.cx) * z, vc.height / 2 + (p[1] - V.cy) * z];
+    x.strokeStyle = "rgba(255,42,61,0.85)"; x.lineWidth = 2 * dpr; x.setLineDash([8 * dpr, 6 * dpr]); x.beginPath();
+    V.pts.forEach((p, k) => { const q = toV(k === V.step ? [V.cx, V.cy] : p); if (k === 0) x.moveTo(q[0], q[1]); else x.lineTo(q[0], q[1]); });
+    x.closePath(); x.stroke(); x.setLineDash([]);
+    // crosshair
+    const cx = vc.width / 2, cy = vc.height / 2, R = 26 * dpr;
+    x.lineWidth = 5 * dpr; x.strokeStyle = "rgba(255,255,255,0.95)";
+    x.beginPath(); x.moveTo(cx - R, cy); x.lineTo(cx + R, cy); x.moveTo(cx, cy - R); x.lineTo(cx, cy + R); x.stroke();
+    x.lineWidth = 2.2 * dpr; x.strokeStyle = "#FF2A3D";
+    x.beginPath(); x.moveTo(cx - R, cy); x.lineTo(cx + R, cy); x.moveTo(cx, cy - R); x.lineTo(cx, cy + R); x.stroke();
+    x.beginPath(); x.arc(cx, cy, 9 * dpr, 0, Math.PI * 2); x.stroke();
+  }
+  let pan = null;
+  view.addEventListener("pointerdown", (e) => { if (e.target.closest(".zoom")) return; pan = { x: e.clientX, y: e.clientY, cx: V.cx, cy: V.cy }; view.setPointerCapture(e.pointerId); });
+  view.addEventListener("pointermove", (e) => {
+    if (!pan) return;
+    V.cx = Math.max(0, Math.min(S.canvas.width, pan.cx - (e.clientX - pan.x) / V.zoom));
+    V.cy = Math.max(0, Math.min(S.canvas.height, pan.cy - (e.clientY - pan.y) / V.zoom));
+    requestAnimationFrame(drawView);
+  });
+  const endPan = () => { pan = null; };
+  view.addEventListener("pointerup", endPan); view.addEventListener("pointercancel", endPan);
+  view.addEventListener("wheel", (e) => { e.preventDefault(); V.zoom *= e.deltaY < 0 ? 1.15 : 1 / 1.15; drawView(); }, { passive: false });
+  $("zIn").onclick = () => { V.zoom = Math.min(V.zoom * 1.5, 8); drawView(); };
+  $("zOut").onclick = () => { V.zoom = Math.max(V.zoom / 1.5, (view.clientWidth / S.canvas.width) * 0.9); drawView(); };
+  $("fixNext").onclick = async () => {
+    V.pts[V.step] = [V.cx, V.cy];
+    if (V.step < 3) { V.step++; setFixStep(null); return; }
+    S.quad = V.pts.map(p => p.slice());
+    if (S.rowsAuto || !S.rows) { S.rows = Core.estimateRows(S.img, S.quad, daysIn(S.month, S.year)) || 18; S.rowsAuto = false; }
+    await read(true);
+  };
+  $("fixBack").onclick = () => { if (V.step > 0) { V.pts[V.step] = [V.cx, V.cy]; V.step--; setFixStep(null); } else if (S.result) { show("check"); requestAnimationFrame(renderCheck); } else show("home"); };
+  $("fixRot").onclick = () => {
+    const H = S.canvas.height; setSource(rotateCanvas(S.canvas));
+    const W2 = S.canvas.width, H2 = S.canvas.height;
+    S.quad = [[W2 * 0.32, H2 * 0.22], [W2 * 0.95, H2 * 0.22], [W2 * 0.95, H2 * 0.94], [W2 * 0.32, H2 * 0.94]];
+    V.pts = S.quad.map(p => p.slice()); S.result = null; setFixStep(null);
+  };
+  $("rMinus").onclick = () => { S.rows = Math.max(1, (S.rows || 18) - 1); S.rowsAuto = false; $("rVal").textContent = S.rows + " righe"; };
+  $("rPlus").onclick = () => { S.rows = Math.min(60, (S.rows || 18) + 1); S.rowsAuto = false; $("rVal").textContent = S.rows + " righe"; };
+
+  // ---------- excel ----------
+  function calendar() {
+    const n = daysIn(S.month, S.year), off = TURNO_OFFSET[S.turno] || 0, anchor = Date.UTC(2026, 5, 30), out = [];
+    for (let d = 1; d <= 31; d++) {
+      const exists = d <= n, t = Date.UTC(S.year, S.month, Math.min(d, n)), wd = new Date(t).getUTCDay();
+      const k = ((Math.round((t - anchor) / 864e5) - off) % 4 + 4) % 4;
+      out.push({ n: d, exists, wd3: WD3[wd], sunday: wd === 0, dn: k === 0 ? "D" : k === 1 ? "N" : "" });
+    }
+    return out;
+  }
+  function buildRows() {
+    const res = S.result, rows = [];
+    for (let r = 0; r < res.rows; r++) {
+      const e = S.assign[r].id && byId(S.assign[r].id), marks = [];
+      for (let c = 0; c < 31; c++) marks.push(c < res.cols && stateOf(r, c) === 1);
+      rows.push({ q: e ? e.q : "", name: e ? e.name : "", sep: !!(e && e.sep), marks });
+    }
+    return rows;
+  }
+  const baseName = () => "Mensa " + MONTHS[S.month].charAt(0) + MONTHS[S.month].slice(1).toLowerCase() + " " + S.year + " Turno " + S.turno;
+  const fileName = () => baseName() + ".xlsx";
+  const XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  const today = () => { const d = new Date(); return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); };
+  async function saveFile(bytes, filename, type) {
+    type = type || XLSX_TYPE;
+    if (window.claude && typeof window.claude.use === "function") {
+      const dl = await window.claude.use("downloads");
+      if (!dl) throw { code: "unavailable" };
+      return dl.save({ filename, data: new Blob([bytes], { type }) });
+    }
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (ios && navigator.canShare && window.File) {
+      const file = new File([bytes], filename, { type });
+      if (navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: filename }); return { status: "saved" }; }
+        catch (e) { if (e && e.name === "AbortError") throw { code: "declined" }; }
+      }
+    }
+    const url = URL.createObjectURL(new Blob([bytes], { type }));
+    const a = document.createElement("a"); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    return { status: "saved" };
+  }
+  // the sheet as kept in memory ("last") and inside the Excel file
+  function sheetSnapshot(rows) {
+    return { month: S.month, year: S.year, turno: S.turno, saved: Date.now(),
+      rows: rows.map((r, i) => ({ id: (S.assign[i] && S.assign[i].id) || null, q: r.q, name: r.name, sep: r.sep, marks: r.marks.map(m => (m ? 1 : 0)).join("") })) };
+  }
+  const unpackRows = (rows) => rows.map(r => Object.assign({}, r, { marks: typeof r.marks === "string" ? [...r.marks].map(ch => ch === "1") : (r.marks || []) }));
+  const appData = (snap) => JSON.stringify({ v: 1, app: "turnario-mensa", saved: new Date().toISOString(), settings: { turno: S.turno, sens: S.sens, nameFrac: S.nameFrac, footer: S.footer }, lib: S.lib, order: S.order, sheet: snap });
+  const sheetModel = (rows) => ({ month: MONTHS[S.month], year: S.year, turno: S.turno, days: calendar(), rows, footer: String(S.footer || "").replace(/\{anno\}/gi, S.year) });
+  let lastRows = null, lastSnap = null;
+  const excelBytes = () => Xlsx.build(sheetModel(lastRows), { appData: appData(lastSnap) });
+  const pdfBytes = () => Pdf.build(sheetModel(lastRows), { date: today() });
+  function saveError(el, err) {
+    const code = err && err.code;
+    el.className = "msg err";
+    el.textContent = code === "declined" ? "Salvataggio annullato. Premi di nuovo il pulsante per salvare." :
+      code === "rate_limited" ? "Aspetta un attimo e premi di nuovo." : "Da qui non posso salvare il file. Apri il link nel browser del telefono (Safari o Chrome).";
+  }
+  async function makeOutput(kind) {
+    const msg = $("makeMsg");
+    const missing = S.assign.findIndex(a => { const e = a.id && byId(a.id); return e && (e.isNew || !e.name); });
+    if (missing >= 0) { openSheet(missing, true); return; }
+    lastRows = buildRows();
+    learn();
+    lastSnap = sheetSnapshot(lastRows);
+    store.set("last", lastSnap); updateHome();
+    const bytes = kind === "pdf" ? pdfBytes() : excelBytes();
+    const name = kind === "pdf" ? baseName() + ".pdf" : fileName();
+    msg.className = "msg"; msg.textContent = "Preparo il file…";
+    try {
+      await saveFile(bytes, name, kind === "pdf" ? "application/pdf" : XLSX_TYPE);
+      msg.textContent = "";
+      $("dTitle").textContent = kind === "pdf" ? "PDF pronto" : "File Excel pronto";
+      $("dName").textContent = name; $("doneMsg").textContent = "";
+      const list = $("dList"); list.innerHTML = ""; let tot = 0;
+      lastRows.forEach((r, i) => {
+        const n = r.marks.filter(Boolean).length; tot += n;
+        if (!r.name && !n) return;
+        const d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("b");
+        a.textContent = r.name ? (r.q ? r.q + " " : "") + r.name : "Riga " + (i + 1) + " (senza nome)"; b.textContent = n;
+        d.append(a, b); list.append(d);
+      });
+      const d = document.createElement("div"); d.className = "tot"; d.innerHTML = "<span>TOTALE</span><b></b>"; d.querySelector("b").textContent = tot; list.append(d);
+      show("done");
+    } catch (err) { saveError(msg, err); }
+  }
+  $("make").onclick = () => makeOutput("xlsx");
+  $("makePdf").onclick = () => makeOutput("pdf");
+  async function saveAgain(kind) {
+    const el = $("doneMsg"); el.className = "msg"; el.textContent = "";
+    try {
+      if (kind === "pdf") await saveFile(pdfBytes(), baseName() + ".pdf", "application/pdf");
+      else await saveFile(excelBytes(), fileName(), XLSX_TYPE);
+      el.textContent = kind === "pdf" ? "PDF salvato." : "File Excel salvato.";
+    } catch (err) { saveError(el, err); }
+  }
+  $("dAgain").onclick = () => saveAgain("xlsx");
+  $("dPdf").onclick = () => saveAgain("pdf");
+  $("dEdit").onclick = () => { show("check"); requestAnimationFrame(renderCheck); };
+  $("dNew").onclick = () => { S.result = null; photo = null; $("homeTip").classList.remove("err"); show("home"); };
+
+  // ---------- reopen a sheet (last one in memory, or an Excel file created by the app) ----------
+  function openSheetData(d, note) {
+    S.month = d.month; S.year = d.year;
+    if (d.turno && TURNO_OFFSET[d.turno] != null && d.turno !== S.turno) { S.turno = d.turno; store.set("turno", S.turno); }
+    renderMonth();
+    const rows = unpackRows(d.rows || []);
+    while (rows.length < 19) rows.push({ q: "", name: "", sep: false, marks: [] });
+    const cols = daysIn(S.month, S.year);
+    S.canvas = null; S.img = null; S.quad = null; photo = null; S.rowInfo = []; S.sessionNew = []; S.overrides.clear();
+    S.result = { rows: rows.length, cols, auto: rows.map(r => Array.from({ length: cols }, (_, c) => (r.marks[c] ? 1 : 0))), nophoto: true };
+    S.assign = rows.map((r, i) => {
+      const name = String(r.name || "").trim().toUpperCase();
+      if (!name) return { id: null, st: "empty" };
+      const byIdHit = r.id && byId(r.id);
+      let e = byIdHit && String(byIdHit.name || "").toUpperCase() === name ? byIdHit : S.lib.find(x => String(x.name || "").toUpperCase() === name);
+      if (!e) { e = { id: "u" + Date.now().toString(36) + "r" + i, q: r.q || "", name, sep: !!r.sep, sigs: [], last: i }; S.lib.push(e); }
+      else { if (r.q) e.q = r.q; e.sep = !!r.sep; }
+      return { id: e.id, st: "ok" };
+    });
+    saveLib();
+    $("checkNote").textContent = note; $("checkNote").hidden = false;
+    show("check"); requestAnimationFrame(renderCheck);
+  }
+  // memory saved inside an Excel file: people (with their learned handwriting) and settings
+  function mergeMemory(app) {
+    if (!app || !Array.isArray(app.lib)) return 0;
+    // people found in a photo but never named are only placeholders: the restored memory replaces them
+    S.lib = S.lib.filter(e => !(e.isNew && !e.name));
+    let added = 0;
+    for (const f of app.lib) {
+      if (!f || !f.id) continue;
+      const e = byId(f.id) || (f.name ? S.lib.find(x => x.name && x.name === f.name) : null);
+      if (!e) { S.lib.push(JSON.parse(JSON.stringify(f))); added++; continue; }
+      e.sigs = [...new Set([...(e.sigs || []), ...(f.sigs || [])])].slice(0, 4);
+      if (!e.img && f.img) e.img = f.img;
+      if (!e.name && f.name) { e.name = f.name; e.isNew = false; }
+      if (!e.q && f.q) e.q = f.q;
+      if (e.last == null && f.last != null) e.last = f.last;
+    }
+    const st = app.settings || {};
+    if (!store.has("sens") && st.sens) { S.sens = st.sens; store.set("sens", S.sens); }
+    if (!store.has("nameFrac") && st.nameFrac) { S.nameFrac = st.nameFrac; store.set("nameFrac", S.nameFrac); }
+    if (!store.has("order") && Array.isArray(app.order)) { S.order = app.order; store.set("order", S.order); }
+    if (!store.has("footer") && typeof st.footer === "string") { S.footer = st.footer; store.set("footer", S.footer); }
+    const last = store.get("last", null);
+    if (app.sheet && (!last || (app.sheet.saved || 0) > (last.saved || 0))) store.set("last", app.sheet);
+    saveLib(); updateHome();
+    return added;
+  }
+  async function openExcelFile(file, memoryOnly) {
+    if (!memoryOnly) { busy("Apro il file…"); await tick(); }
+    let d;
+    try { d = await XlsxRead.read(await file.arrayBuffer()); }
+    catch (err) {
+      const t = err && err.code === "oldbrowser" ? "Questo telefono non riesce ad aprire un file salvato di nuovo con Excel: aggiorna iOS, oppure usa il file creato dall'app." : "Non riesco a leggere questo file. Scegli un file Excel creato con questa app.";
+      if (memoryOnly) { show("set"); renderSettings(); $("memStatus").textContent = t; } else { show("home"); homeError(t); }
+      return;
+    }
+    if (d.app) mergeMemory(d.app);
+    if (d.app && d.app.sheet && Array.isArray(d.app.sheet.rows)) d.rows.forEach((r, i) => { const s = d.app.sheet.rows[i]; if (s && String(s.name || "").toUpperCase() === r.name) r.id = s.id; });
+    if (memoryOnly) {
+      setDirty = true; // names on the sheet being checked are matched again with the restored memory
+      show("set"); renderSettings();
+      $("memStatus").textContent = d.app ? "Memoria ripristinata dal file: " + S.lib.length + " persone." : "In questo file non c'è la memoria dell'app (forse è stato salvato di nuovo con Excel). Ho letto solo il foglio.";
+      return;
+    }
+    openSheetData(d, "Foglio riaperto dal file " + file.name + ". Tocca le caselle o i nomi per correggere, poi crea di nuovo Excel o PDF.");
+  }
+  $("fileXlsx").addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) openExcelFile(f, false); });
+  $("fileMem").addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) openExcelFile(f, true); });
+  $("openLast").onclick = () => { const l = store.get("last", null); if (l) openSheetData(l, "Ultimo foglio creato. Tocca le caselle o i nomi per correggere, poi crea di nuovo Excel o PDF."); };
+  function updateHome() {
+    const last = store.get("last", null);
+    $("openLast").hidden = !last;
+    if (last) $("lastLabel").textContent = MONTHS[last.month] + " " + last.year + " · " + last.turno;
+  }
+  const MEM_TEXT = {
+    cloud: "La memoria è salvata nel tuo account Claude: la ritrovi su ogni dispositivo, anche dopo aver chiuso l'app.",
+    local: "La memoria è salvata su questo telefono, in questo browser. È anche dentro ogni file Excel creato.",
+    none: "Aperta così, la pagina non può ricordare niente dopo la chiusura. La memoria è comunque dentro ogni file Excel creato: per ritrovarla, ripristinala da qui scegliendo l'ultimo file.",
+  };
+  function showMemoryState() { $("memNote").hidden = Store.mode() !== "none"; $("memStatus").textContent = MEM_TEXT[Store.mode()]; }
+
+  // ---------- settings ----------
+  function renderLib() {
+    const box = $("libList"); box.innerHTML = "";
+    S.lib.forEach((e, i) => {
+      const card = document.createElement("div"); card.className = "person";
+      const l1 = document.createElement("div"); l1.className = "l1";
+      const sel = document.createElement("select"); sel.id = "lq-" + i; sel.setAttribute("aria-label", "Qualifica");
+      (QUAL.includes(e.q) ? QUAL : QUAL.concat([e.q])).forEach(q => { const o = document.createElement("option"); o.value = q; o.textContent = q || "—"; sel.append(o); });
+      sel.value = e.q; sel.onchange = () => { e.q = sel.value; saveLib(); };
+      const inp = document.createElement("input"); inp.type = "text"; inp.id = "ln-" + i; inp.value = e.name; inp.autocapitalize = "characters"; inp.setAttribute("aria-label", "Nome");
+      inp.oninput = () => { e.name = inp.value.toUpperCase(); if (e.name) e.isNew = false; saveLib(); };
+      const del = document.createElement("button"); del.className = "mini"; del.textContent = "×"; del.setAttribute("aria-label", "Togli " + e.name);
+      del.onclick = () => { S.lib.splice(i, 1); saveLib(); renderLib(); };
+      l1.append(sel, inp, del);
+      const lab = document.createElement("label"); lab.className = "check"; const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "ls-" + i; cb.checked = !!e.sep;
+      cb.onchange = () => { e.sep = cb.checked; saveLib(); };
+      lab.append(cb, document.createTextNode("Riga grigia sopra" + ((e.sigs || []).length ? "  · scritta imparata" : "")));
+      if (e.img) { const im = document.createElement("img"); im.src = e.img; im.alt = "Scritta di " + (e.name || "persona nuova"); card.append(im); }
+      if (e.isNew) inp.placeholder = "Persona nuova: scrivi il nome";
+      card.append(l1, lab); box.append(card);
+    });
+  }
+  function renderSettings() {
+    const seg = $("turnoSeg"); seg.innerHTML = "";
+    ["A", "B", "C", "D"].forEach(t => { const b = document.createElement("button"); b.textContent = t; b.setAttribute("aria-pressed", String(S.turno === t)); b.onclick = () => { S.turno = t; store.set("turno", t); renderSettings(); renderMonth(); }; seg.append(b); });
+    $("sens").value = S.sens; $("sensOut").textContent = S.sens;
+    $("namesW").value = Math.round(S.nameFrac * 100); $("namesOut").textContent = Math.round(S.nameFrac * 100) + "%";
+    $("memStatus").textContent = MEM_TEXT[Store.mode()];
+    $("footerIn").value = S.footer || "";
+    renderLib();
+  }
+  let setDirty = false;
+  $("openSettings").onclick = () => { setDirty = false; renderSettings(); show("set"); };
+  $("setBack").onclick = () => {
+    const p = S.prev || "home";
+    if (p === "check" && S.result) { if (setDirty && S.img) read(true); else { show("check"); requestAnimationFrame(renderCheck); } return; }
+    if (p === "busy" || p === "done") { show("home"); return; }
+    show(p); if (p === "fix") drawView();
+  };
+  $("libAdd").onclick = () => { S.lib.push({ id: "u" + Date.now().toString(36), q: "V.P.", name: "", sep: false, sigs: [], last: null }); saveLib(); renderLib(); const i = S.lib.length - 1; setTimeout(() => $("ln-" + i) && $("ln-" + i).focus(), 30); };
+  $("libReset").onclick = () => { const d = defaultLib(); S.lib = d.lib; S.order = d.order; saveLib(); store.set("order", S.order); renderLib(); };
+  $("footerIn").oninput = () => { S.footer = $("footerIn").value; store.set("footer", S.footer); };
+  $("sens").oninput = () => { $("sensOut").textContent = $("sens").value; };
+  $("sens").onchange = () => { S.sens = +$("sens").value; store.set("sens", S.sens); setDirty = true; };
+  $("namesW").oninput = () => { $("namesOut").textContent = $("namesW").value + "%"; };
+  $("namesW").onchange = () => { S.nameFrac = +$("namesW").value / 100; store.set("nameFrac", S.nameFrac); setDirty = true; };
+  $("trySample").onclick = () => { S.month = 5; S.year = 2026; renderMonth(); usePhoto(() => loadImage(SAMPLE)); };
+
+  // ---------- misc ----------
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (!$("s-fix").hidden) drawView(); if (!$("s-check").hidden) drawThumb(); }, 150); });
+  const redraw = () => { if (!$("s-check").hidden) renderCheck(); };
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw); } catch (e) {}
+  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+  renderMonth(); updateHome(); show("home");
+  showMemoryState();
+  Store.connect().then((loaded) => {
+    if (loaded) {
+      S.turno = store.get("turno", S.turno); S.sens = store.get("sens", S.sens); S.nameFrac = store.get("nameFrac", S.nameFrac); S.footer = store.get("footer", S.footer);
+      S.lib = store.get("lib", null) || S.lib; S.order = store.get("order", null) || S.order;
+      renderMonth(); updateHome();
+      if (!$("s-set").hidden) renderSettings();
+      if (!$("s-check").hidden) renderCheck();
+    }
+    showMemoryState();
+  });
+  try { if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && window.top === window) navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+})();
+</script>
+</body>
+</html>
